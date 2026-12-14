@@ -41,20 +41,6 @@
   <div class="cite"><a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Choi et al., Seoul Drive Model (2026)</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2610.27851" target="_blank" rel="noopener">Song et al., LaLa-World (2026)</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">Park et al., WATCH (2026)</a></div>
 </section>
 
-<section class="slide as" data-sec="Closing &amp; Future Work" data-title="Where frontier models fail with everyday tools">
-  <h2 class="st">Where frontier models fail with everyday tools</h2>
-  <div class="sb">
- <p class="lead">The model sees this tabletop and gets the instruction “Crush the nuts.”</p>
- <figure style="margin:26px auto 0;width:1210px">
-  <img src="img/tooldex-grinding.png" style="display:block;width:100%" alt="ToolDex tool predictions on the left. On the right, the model’s orange path stops short of the repeated grinding motion in the reference."/>
- </figure>
- <div class="pair" style="margin:23px 36px 0;gap:70px">
-   <p><span class="emph">Which tool?</span><br>GPT-6 Astra listed the tool a person used in 80% of ToolDex selection trials.</p>
-   <p class="f" data-f="1"><span class="emph">Which motion?</span><br>Gemini Robotics ER 1.6 predicted the approach but missed the repeated grinding strokes.</p>
- </div></div>
-  <div class="cite"><a href="https://arxiv.org/html/2611.09036v1" target="_blank" rel="noopener">Elmoghany et al., ToolDex (2026)</a> · Table 3 and Fig. 5. Tool selection and trajectory prediction are separate tests.</div>
-</section>
-
 <section class="slide as" data-sec="Closing &amp; Future Work" data-title="How would you fold this reflector?">
   <h2 class="st">How would you fold this reflector?</h2>
   <div class="sb">
@@ -84,14 +70,14 @@
   <div class="sb">
   <div class="split" style="grid-template-columns:690px 1fr;gap:60px">
   <figure><img src="img/reflector-2.0.jpg" style="width:100%" alt="The photographer twists the reflector until the two loops overlap"><figcaption>The few seconds when the two loops form</figcaption></figure>
-  <div class="copy" style="gap:28px">
+  <div class="copy" style="gap:30px">
    <p><span class="topic">WATCH</span>We trained on <b>10.99 million pairs</b> of human videos. How much could one more clip help at test time?</p>
-   <p class="f" data-f="1"><span class="topic">My bet</span>A robot learning to fold this reflector could use a clip of someone <b>folding a pop-up tent.</b></p>
-   <p class="f" data-f="2"><span class="topic">Proposed test</span>Keep the weights fixed. Show the robot a tent fold, a reflector opening or no video. Count successful folds.</p>
+   <p class="f" data-f="1"><span class="topic">My bet</span>Give the robot <b>one right video as context</b>, and it can follow along on this task.</p>
+   <p class="f" data-f="2" style="border-top:1px solid #bbb;padding-top:26px"><span class="big" style="display:block;color:#9d3f6b;margin-bottom:10px">→ Video as context</span>One clip could be enough to pick up a new task, with no retraining.</p>
   </div>
  </div>
   </div>
-  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">Park et al., WATCH (2026)</a> &nbsp; · &nbsp; <a href="https://petapixel.com/2017/02/21/quick-tip-fold-reflector-one-easy-motion/" target="_blank" rel="noopener">Jason Lanier, via PetaPixel (2017)</a> · Cross-object retrieval is a proposed experiment.</div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">Park et al., WATCH (2026)</a> &nbsp; · &nbsp; <a href="https://petapixel.com/2017/02/21/quick-tip-fold-reflector-one-easy-motion/" target="_blank" rel="noopener">Jason Lanier, via PetaPixel (2017)</a> · The bet is a hypothesis. We have not run this test.</div>
 </section>
 
 <section class="slide as" data-sec="Closing &amp; Future Work" data-title="What does language specify?">
@@ -106,19 +92,6 @@
  <p class="line" style="margin-top:46px"><span class="emph">Language specifies a change.</span> The model predicts the consequences from the current state.</p>
  </div>
   <div class="cite"><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" target="_blank" rel="noopener">Google DeepMind, Genie 4 (2026)</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Choi et al., Seoul Drive Model (2026)</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2610.27851" target="_blank" rel="noopener">Song et al., LaLa-World (2026)</a></div>
-</section>
-
-<section class="slide as" data-sec="Closing &amp; Future Work" data-title="Can the robot predict its next brushstroke?">
-  <h2 class="st">Can the robot predict its next brushstroke?</h2>
-  <div class="sb">
- <div class="split" style="grid-template-columns:730px 1fr;gap:56px">
- <figure><img src="img/astra-stroke.jpg" alt="The canvas early in the fourth attempt, before the bridge appears."><figcaption>Astra, fourth attempt. The sky is on the paper. The bridge is still missing.</figcaption></figure>
- <div class="copy" style="font-size:26px;gap:27px">
- <p><span class="topic">Proposed experiment</span>Give the model the target photo and the video so far. Nobody tells it the next stroke.</p>
- <p class="f" data-f="1"><b>First, guess the move in words</b><br>“Paint the left tower.”<br>“Trace the road across the water.”</p>
- <p class="f" data-f="2"><b>Then predict each stroke</b><br>Does this beat predicting the stroke directly, with the same number of rollouts? Measure the error at the brush’s first contact point.</p>
- </div></div></div>
-  <div class="cite">Frame from <a href="https://thijs.net/projects/robot-painter" target="_blank" rel="noopener">Thijs Simonian, Bot Ross (2026)</a>. The proposed test uses no future frames as input. · Related: <a href="https://aclanthology.org/N18-1197/" target="_blank" rel="noopener">Andreas, Klein &amp; Levine, Learning with Latent Language (2018)</a></div>
 </section>
 
 <section class="slide as" data-sec="Closing &amp; Future Work" data-title="Real-time control under inference delay">
