@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Part 3: Act | World Models for Trustworthy Physical AI</title>
+<link rel="stylesheet" href="common/deck.css">
+<link rel="stylesheet" href="common/ti.css">
+<link rel="stylesheet" href="common/media.css">
+</head>
+<body>
+<!--
+  Part 3: Act — Transferable World-Action Models (WATCH)
+-->
+<div id="stage">
+<!-- SLIDES -->
+<section class="slide as" data-sec="Part 3: Act" data-title="Act">
+  <div class="section"><div><p class="secnum" style="color:#9d3f6b">Part 3</p><h2>Act</h2><p class="q">Which hand should the robot use to open the drawer?</p><p class="work">WATCH</p></div>
+  <video class="deck-video" id="act-drawer-human" muted loop playsinline preload="metadata" poster="img/intro-drawer.jpg" src="media/watch-real-open-human.mp4" data-slide-autoplay aria-label="A person reaches out with the right hand and pulls a drawer open"></video></div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">Park et al., WATCH (2026)</a> · Human demonstration</div>
+</section>
+
+<section class="slide" data-sec="Part 3: Act" data-title="A policy model that also predicts the future">
+  <h2 class="st">A policy model that also predicts the future</h2>
+  <div class="sb" style="top:136px">
+    <p class="lead" style="font-size:27px">One model predicts the next actions <b>and</b> the frames they lead to.</p>
+    <div class="wam" style="margin-top:14px">
+      <div class="wam-r wam-hd"><span></span><span>Input</span><span>Predicts actions</span><span>Predicts future</span></div>
+      <div class="wam-r"><div class="wam-k"><b>Policy (VLA)</b><span>π0.5, GR00T</span></div><span>image + instruction</span><span class="wam-acts"><i>a<sub>1</sub></i><i>a<sub>2</sub></i><i>a<sub>3</sub></i>…</span><span class="wam-no">—</span></div>
+      <div class="wam-r f" data-f="1"><div class="wam-k"><b>World model</b><span>SWM, LaLa-World</span></div><span>image + action</span><span class="wam-no">—</span><span class="wam-fut"><svg width="62" height="44" viewBox="0 0 62 44" aria-hidden="true"><rect x="16" y="1" width="44" height="30" rx="4" fill="#EEF1F5" stroke="#8A96A6" stroke-width="1.5"/><rect x="9" y="7" width="44" height="30" rx="4" fill="#EEF1F5" stroke="#8A96A6" stroke-width="1.5"/><rect x="2" y="13" width="44" height="30" rx="4" fill="#fff" stroke="#8A96A6" stroke-width="1.5"/></svg>frames or latents</span></div>
+      <div class="wam-r wam-on f" data-f="2"><div class="wam-k"><b>World-action model</b><span>Cosmos Policy, WATCH</span></div><span>image + robot state + instruction</span><span class="wam-acts"><i>a<sub>1</sub></i><i>a<sub>2</sub></i><i>a<sub>3</sub></i>…</span><span class="wam-fut"><svg width="62" height="44" viewBox="0 0 62 44" aria-hidden="true"><rect x="16" y="1" width="44" height="30" rx="4" fill="#EEF1F5" stroke="#B4517F" stroke-width="1.5"/><rect x="9" y="7" width="44" height="30" rx="4" fill="#EEF1F5" stroke="#B4517F" stroke-width="1.5"/><rect x="2" y="13" width="44" height="30" rx="4" fill="#fff" stroke="#B4517F" stroke-width="1.5"/></svg>future frames</span></div>
+    </div>
+    <p class="lead f" data-f="2" style="font-size:23px;margin-top:8px;color:#777">LaLa-Policy, in the previous part, follows the same recipe with latents instead of frames.</p>
+    <div class="f" data-f="3" style="display:grid;grid-template-columns:1fr 1fr;gap:54px;margin-top:18px">
+      <div style="border-top:3px solid var(--s-world-e);padding-top:14px"><p class="lead" style="font-size:27px"><b>Start from a video model</b></p><p class="lead" style="font-size:24px;margin-top:8px">Video pre-training brings broad visual and physical priors.</p></div>
+      <div style="border-top:3px solid var(--s-world-e);padding-top:14px"><p class="lead" style="font-size:27px"><b>Predict actions and frames together</b></p><p class="lead" style="font-size:24px;margin-top:8px">Frames show how each action changes the scene.</p></div>
+    </div>
+    <p class="lead f" data-f="4" style="text-align:center;font-size:26px;margin-top:18px">Can a robot learn a movement by watching <b>someone else</b> do it?</p>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">WATCH (Park et al., 2026)</a>; Cosmos Policy (Kim et al., ICLR’26); UVA, UWM (RSS’25); <a href="https://arxiv.org/abs/2610.27851" target="_blank" rel="noopener">LaLa-World (Song et al., 2026)</a></div>
+</section>
+
+<section class="slide" data-sec="Part 3: Act" data-title="What does “do the dishes” leave out?">
+  <h2 class="st">What does “do the dishes” leave out?</h2>
+  <div class="sb" style="top:132px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <figure style="margin:0"><video class="deck-video" loop id="watch-query-video" muted playsinline preload="metadata" poster="img/watch-video/query-do-dishes.webp" src="media/watch-query-do-dishes.mp4" data-slide-autoplay data-video-group="watch-pair" aria-label="Query clip: a person does the dishes at a sink, egocentric view with hand keypoints"></video><figcaption class="wv-cap"><b>Query:</b> this person, this kitchen</figcaption></figure>
+      <figure style="margin:0"><video class="deck-video" loop id="watch-ref-video" muted playsinline preload="metadata" poster="img/watch-video/ref-do-dishes.webp" src="media/watch-ref-do-dishes.mp4" data-slide-autoplay data-video-group="watch-pair" aria-label="Reference clip: another person does the dishes in another kitchen, from another collection source"></video><figcaption class="wv-cap"><b>Reference:</b> another person, another kitchen and source</figcaption></figure>
+    </div>
+    <div style="display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:40px;margin-top:26px;font-size:25px;line-height:1.35;color:#555">
+      <div style="border-top:3px solid var(--s-world-e);padding-top:12px"><b style="color:#222">Same task, “do dishes”</b><br>Watch the hand holding the dish.</div>
+      <div class="f" data-f="1" style="border-top:3px solid #D9D9D9;padding-top:12px"><b style="color:#222">Task description</b><br>“Do the dishes” leaves the grip unspecified.</div>
+      <div class="f" data-f="2" style="border-top:3px solid var(--s-red);padding-top:12px"><b class="red">Video reference</b><br>Where does the hand make contact?</div>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">WATCH (Park et al., 2026)</a></div>
+</section>
+
+<section class="slide paper" data-sec="Part 3: Act" data-title="WATCH (arXiv’26)">
+  <p class="venue">arXiv’26</p>
+  <h2><b>WATCH:</b> Learning Transferable World-Action Models from Task-Paired Human Videos</h2>
+  <div class="authors">
+    <div><b>Jeongeun Park</b><span>NAVER AI Lab, Georgia Tech</span></div>
+    <div><b>Taekyung Kim</b><span>NAVER AI Lab</span></div>
+    <div><b>Dongyoon Han</b><span>NAVER AI Lab</span></div>
+    <div><b class="me">Sangdoo Yun</b><span>NAVER AI Lab</span></div>
+  </div>
+  <div class="links"><span><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">arXiv:2610.14351</a></span><span><a href="https://watch-wam.github.io/" target="_blank" rel="noopener">watch-wam.github.io</a></span><span>World-Action model Training from Cross-Human videos</span></div>
+</section>
+
+<section class="slide" data-sec="Part 3: Act" data-title="Human demonstrations of the same task">
+  <h2 class="st">Human demonstrations of the same task</h2>
+  <div class="sb" style="top:136px;display:grid;grid-template-columns:928px 1fr;gap:36px;">
+    <figure style="margin:0;width:928px"><video class="deck-video" id="watch-pairs-video" muted loop playsinline preload="metadata" poster="img/watch-video/task-pairs.webp" src="media/watch-task-pairs.mp4" data-slide-autoplay aria-label="A query of handling cups beside many task-matched human references from other kitchens"></video></figure>
+    <div class="col" style="gap:27px;padding-top:5px">
+      <p class="lead" style="font-size:26px"><b>Within one video</b><br>Appearance is shared between context and future.</p>
+      <p class="lead" style="font-size:26px"><b>Across task-paired videos</b><br>The model must find useful interaction cues across different demonstrations.</p>
+      <div class="stat"><div class="n red" style="font-size:42px">10.99M</div><div class="l">human video pairs</div></div>
+      <p class="lead" style="font-size:23px">Pre-training uses human videos only, with no robot data.</p>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">WATCH (Park et al., 2026)</a></div>
+</section>
+
+<section class="slide" data-sec="Part 3: Act" data-title="WATCH: method">
+  <h2 class="st">Predict one demonstration from another</h2>
+  <div class="sb" style="top:136px;">
+    <figure class="wref" style="margin:0 auto;width:1170px">
+      <video class="deck-video" id="watch-framework-video" muted loop playsinline preload="metadata" poster="img/watch-video/architecture-figure.webp" src="media/watch-framework.mp4" data-slide-autoplay aria-label="WATCH architecture: reference action and video, current proprioception and frame, noisy action and future-video tokens condition joint prediction of an action chunk and future video." style="aspect-ratio:1768/702;border:0;border-radius:0;background:#fff"></video>
+      <svg viewBox="0 0 1768 703" preserveAspectRatio="none" aria-hidden="true"><g class="f" data-f="1"><rect x="330" y="462" width="482" height="234" rx="18"/><rect class="tag" x="250" y="410" width="642" height="52" rx="26"/><text x="571" y="447">another person’s demonstration</text></g></svg>
+    </figure>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:32px;font-size:26px;line-height:1.35;color:#555">
+      <div class="f" data-f="2"><b style="color:#333">Learn across human demonstrations</b><br>Reference video and actions condition the target action and future prediction.</div>
+      <div class="f" data-f="3"><b style="color:#333">Then adapt to the robot</b><br>Robot post-training connects the learned interaction to the robot’s own actions.</div>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">WATCH (Park et al., 2026)</a></div>
+</section>
+
+<section class="slide as" data-sec="Part 3: Act" data-title="Which reference video helps?">
+  <h2 class="st">Which reference video helps?</h2>
+  <div class="sb">
+ <p class="lead">WATCH predicts the same held-out actions with three different references.</p>
+ <div class="split" style="height:418px;grid-template-columns:560px 1fr;gap:50px">
+  <table class="num" style="font-size:24px"><thead><tr><th>Reference video</th><th>Action MSE</th></tr></thead><tbody>
+  <tr><td>Matched demonstration</td><td>0.0322</td></tr><tr><td>Similar motion, different source</td><td>0.0335</td></tr><tr><td>Different task, same source</td><td class="emph">0.0367</td></tr></tbody></table>
+  <figure><img src="img/watch-attention.png" alt="Action-token attention stays near hands and dishes with references from different sources."><figcaption>Attention during dishwashing with two reference sources</figcaption></figure>
+ </div>
+ <p class="line f" data-f="1" style="margin-top:8px">Only the task change significantly increased prediction error relative to a matched reference.</p>
+ <p class="exp" style="margin-top:18px">137 held-out episodes before robot post-training. Lower error is better.</p></div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">Park et al., WATCH (2026)</a> · Fig. 4. Paired Wilcoxon tests with Holm correction.</div>
+</section>
+
+<section class="slide" data-sec="Part 3: Act" data-title="Imitation under a change of layout or speed">
+  <h2 class="st">Imitation under a change of layout or speed</h2>
+  <div class="sb" style="top:136px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+      <div class="deck-media"><video class="deck-video" id="watch-robot-video" muted loop playsinline preload="metadata" poster="img/watch-video/gr1-imitation.webp" src="media/watch-robot.mp4" data-slide-autoplay data-video-group="watch-sim" aria-label="A GR1 humanoid in an unseen kitchen layout follows the human reference video shown in the inset; rear and side views."></video></div>
+      <div class="deck-media"><video class="deck-video" id="watch-faster-video" muted loop playsinline preload="metadata" poster="img/watch-video/faster-reference.webp" src="media/watch-faster-reference.mp4" data-slide-autoplay data-video-group="watch-sim" aria-label="The GR1 humanoid completes the task while the human reference in the inset plays at twice its recorded speed."></video></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px">
+      <div>
+        <p class="lead" style="font-size:27px"><b>GR1 humanoid, unseen layout</b></p>
+        <div class="stat" style="margin-top:12px"><div class="n red" style="font-size:42px">18.3 → 40.8%</div><div class="l">success on unseen layouts (MimicDroid L3), Cosmos Policy → + WATCH</div></div>
+      </div>
+      <div>
+        <p class="lead" style="font-size:27px"><b>Even when the reference moves 2× faster</b></p>
+        <div class="stat" style="margin-top:12px"><div class="n red" style="font-size:42px">54.1%</div><div class="l">success with WATCH, vs 30.3% with within-video pre-training (30.7% with none)</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">WATCH (Park et al., 2026)</a>; MimicDroid in-context, Cosmos Policy backbone; right: references at 2× speed</div>
+</section>
+
+<section class="slide" data-sec="Part 3: Act" data-title="WATCH on a real humanoid: three pre-training choices">
+  <h2 class="st">WATCH on a real humanoid</h2>
+  <div class="sb" style="top:136px">
+    <p class="lead" style="font-size:25px">Same robot data and recipe; only the pre-training differs. Task: take the toy out and close the drawer.</p>
+    <div class="wrr3">
+      <figure><figcaption>Without pre-training</figcaption><video class="deck-video" id="watch-real-take-none" muted loop playsinline preload="metadata" poster="img/watch-video/real-take-none.webp" src="media/watch-real-take-none.mp4" data-slide-autoplay data-video-group="watch-real-take" aria-label="Real humanoid, policy without human-video pre-training: it reaches into the open drawer, and the stuffed toy stays in the drawer."></video></figure>
+      <figure><figcaption>Within-video</figcaption><video class="deck-video" id="watch-real-take-within" muted loop playsinline preload="metadata" poster="img/watch-video/real-take-within.webp" src="media/watch-real-take-within.mp4" data-slide-autoplay data-video-group="watch-real-take" aria-label="Real humanoid, policy with within-video pre-training: it reaches toward the drawer, and the stuffed toy stays in the drawer."></video></figure>
+      <figure class="on"><figcaption>WATCH</figcaption><video class="deck-video" id="watch-real-take-watch" muted loop playsinline preload="metadata" poster="img/watch-video/real-take-watch.webp" src="media/watch-real-take-watch.mp4" data-slide-autoplay data-video-group="watch-real-take" aria-label="Real humanoid, policy with WATCH pre-training: it lifts the stuffed toy out of the drawer and pushes the drawer closed."></video></figure>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:24px;font-size:24px;line-height:1.35;color:#555">
+      <div class="f" data-f="1" style="border-top:3px solid #D9D9D9;padding-top:12px"><b style="color:#222">Whole-body humanoid</b><br>Two arms, parallel grippers and an egocentric camera.</div>
+      <div class="f" data-f="2" style="border-top:3px solid #D9D9D9;padding-top:12px"><b style="color:#222">20 teleoperated demos per task</b><br>No human video at test time.</div>
+      <div class="f" data-f="3" style="border-top:3px solid var(--s-red);padding-top:12px"><b style="color:#222">An unseen object</b><br>A stuffed toy replaces the tumbler from post-training; only WATCH takes it out here.</div>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">WATCH (Park et al., 2026)</a></div>
+</section>
+
+<section class="slide" data-sec="Part 3: Act" data-title="How the robot opens and closes a drawer">
+  <h2 class="st">How the robot opens and closes a drawer</h2>
+  <div class="sb" style="top:132px">
+    <p class="lead" style="font-size:25px">Post-training pairs robot demonstrations with human videos for two tasks only.</p>
+    <div class="wrr2">
+      <div class="wrr2-h"><span>Human video at test time</span><span></span><span>WATCH on the robot</span><span></span></div>
+      <div class="wrr2-r">
+        <video class="deck-video" style="aspect-ratio:4/3" id="watch-real-open-human" muted loop playsinline preload="metadata" poster="img/watch-video/real-open-human.webp" src="media/watch-real-open-human.mp4" data-slide-autoplay data-video-group="watch-real-icl" aria-label="Egocentric human video: a person pulls a desk drawer open with the right hand."></video>
+        <span class="ar">→</span>
+        <video class="deck-video" id="watch-real-open-robot" muted loop playsinline preload="metadata" poster="img/watch-video/real-open-robot.webp" src="media/watch-real-open-robot.mp4" data-slide-autoplay data-video-group="watch-real-icl" aria-label="The humanoid pulls the same drawer open."></video>
+        <p><b>Open the drawer with the right hand</b>Post-training opens it with the left hand only.</p>
+      </div>
+      <div class="wrr2-r f" data-f="1">
+        <video class="deck-video" style="aspect-ratio:4/3" id="watch-real-close-human" muted loop playsinline preload="metadata" poster="img/watch-video/real-close-human.webp" src="media/watch-real-close-human.mp4" data-slide-autoplay data-restart-on-show data-video-group="watch-real-icl" aria-label="Egocentric human video: a person pushes an open drawer closed."></video>
+        <span class="ar">→</span>
+        <video class="deck-video" id="watch-real-close-robot" muted loop playsinline preload="metadata" poster="img/watch-video/real-close-robot.webp" src="media/watch-real-close-robot.mp4" data-slide-autoplay data-restart-on-show data-video-group="watch-real-icl" aria-label="The humanoid pushes the open drawer closed."></video>
+        <p><b>Close the drawer</b>Closing a drawer is not a post-training task.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">WATCH (Park et al., 2026)</a></div>
+</section>
+
+<section class="slide" data-sec="Part 3: Act" data-title="Data collection costs for human and robot pairs">
+  <h2 class="st">Data collection costs for human and robot pairs</h2>
+  <div class="sb" style="top:136px">
+    <div class="wsc-key"><span><svg width="36" height="14" aria-hidden="true"><line x1="2" y1="7" x2="34" y2="7" stroke="#437D44" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="7" r="5" fill="#437D44" stroke="#fff" stroke-width="2"/></svg>Human pairs (WATCH)</span><span><svg width="36" height="14" aria-hidden="true"><line x1="2" y1="7" x2="34" y2="7" stroke="#8465CB" stroke-width="3" stroke-dasharray="8 5"/><rect x="13" y="2" width="10" height="10" fill="#8465CB" stroke="#fff" stroke-width="2"/></svg>Robot pairs, 8× cost</span><span><svg width="28" height="16" aria-hidden="true"><rect width="28" height="16" fill="#EBE6F7"/></svg>Robot pairs, 4× to 16× cost</span><span><svg width="36" height="14" aria-hidden="true"><line x1="3" y1="7" x2="33" y2="7" stroke="#8A8A8A" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/></svg>Within-video, all human data</span></div>
+    <svg class="chart" id="ch-watchscale" viewBox="0 0 1312 300" style="margin-top:8px;width:100%" role="img" aria-label="MimicDroid in-context success against the collection budget, in units of the full human corpus. Human pairs at 0, 0.25, 0.5, 0.75 and 1: L1 75.0, 77.5, 80.8, 86.7, 91.7; L2 29.4, 45.0, 44.8, 54.2, 72.5; L3 18.3, 25.0, 38.3, 40.0, 40.8. Robot pairs at 8 times the collection cost, budgets 0.8 and 2: L1 78.2, 86.8; L2 38.0, 49.0; L3 20.8, 34.8; a band shows 4 to 16 times the cost. Within-video pre-training on all human data: 85.8, 44.4, 23.3."></svg>
+    <p class="wsc-cap">MimicDroid success (%) against the collection budget, in units of the full human corpus. Each panel has its own y range.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:18px;font-size:24px;line-height:1.35;color:#555">
+      <div class="f" data-f="1" style="border-top:3px solid #437D44;padding-top:12px"><b style="color:#222">At 25% of the human data</b><br>WATCH matches the full within-video baseline on L2 and L3.</div>
+      <div class="f" data-f="2" style="border-top:3px solid #D9D9D9;padding-top:12px"><b style="color:#222">At the full data budget</b><br>L3 success rises from 40.0% at 75% of the data to 40.8% at 100%.</div>
+      <div class="f" data-f="3" style="border-top:3px solid #8465CB;padding-top:12px"><b style="color:#222">Assuming 8× cost per robot pair</b><br>Robot pairs reach 49.0% on L2 at about twice the collection budget of all human pairs (72.5%).</div>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">WATCH (Park et al., 2026)</a>; MimicDroid in-context, Cosmos Policy backbone</div>
+</section>
+<!-- /SLIDES -->
+</div>
+<script src="common/chapters.js"></script>
+<script src="common/anim.js"></script>
+<script src="common/charts.js"></script>
+<script src="common/kv_anim.js"></script>
+<script src="common/media.js"></script>
+<script src="common/deck.js"></script>
+</body>
+</html>

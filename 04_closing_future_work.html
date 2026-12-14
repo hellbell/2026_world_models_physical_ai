@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Closing &amp; Future Work | World Models for Trustworthy Physical AI</title>
+<link rel="stylesheet" href="common/deck.css">
+<link rel="stylesheet" href="common/ti.css">
+<link rel="stylesheet" href="common/media.css">
+</head>
+<body>
+<!--
+  Closing & Future Work
+-->
+<div id="stage">
+<!-- SLIDES -->
+<section class="slide as" data-sec="Closing &amp; Future Work" data-title="What changed the outcome?">
+  <h2 class="st">What changed the outcome?</h2>
+  <div class="sb">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:46px;margin-top:38px">
+  <div class="copy" style="gap:22px;font-size:27px">
+   <p class="big" style="color:#345da5">Simulate</p>
+   <img src="img/sdm-video/ambulance-ego.webp" style="height:212px;width:100%;object-fit:cover" alt="An ambulance on a simulated road in Seoul">
+   <p><b>Driver behavior</b></p>
+   <p>In the Seoul Drive Model demo, the ambulance got through when drivers could react to the siren.</p>
+  </div>
+  <div class="copy" style="gap:22px;font-size:27px">
+   <p class="big" style="color:#087666">Plan</p>
+   <img src="img/lala-clips/plan-wall.webp" style="height:212px;width:100%;object-fit:contain" alt="A language action in the Wall environment">
+   <p><b>Action wording</b></p>
+   <p>Across five tasks, rephrasing reduced scores by 6.8 points on average. Adding images and video to training cut the drop to 0.6.</p>
+  </div>
+  <div class="copy" style="gap:22px;font-size:27px">
+   <p class="big" style="color:#9d3f6b">Act</p>
+   <img src="img/watch-video/gr1-imitation.webp" style="height:212px;width:100%;object-fit:cover" alt="A robot imitates a human kitchen task in an unfamiliar layout">
+   <p><b>Unfamiliar kitchens</b></p>
+   <p>With WATCH pretraining, success on unseen MimicDroid layouts rose from 18.3% to 40.8%.</p>
+  </div>
+ </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Choi et al., Seoul Drive Model (2026)</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2610.27851" target="_blank" rel="noopener">Song et al., LaLa-World (2026)</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">Park et al., WATCH (2026)</a></div>
+</section>
+
+<section class="slide as" data-sec="Closing &amp; Future Work" data-title="Where frontier models fail with everyday tools">
+  <h2 class="st">Where frontier models fail with everyday tools</h2>
+  <div class="sb">
+ <p class="lead">The model sees this tabletop and gets the instruction “Crush the nuts.”</p>
+ <figure style="margin:26px auto 0;width:1210px">
+  <img src="img/tooldex-grinding.png" style="display:block;width:100%" alt="ToolDex tool predictions on the left. On the right, the model’s orange path stops short of the repeated grinding motion in the reference."/>
+ </figure>
+ <div class="pair" style="margin:23px 36px 0;gap:70px">
+   <p><span class="emph">Which tool?</span><br>GPT-6 Astra listed the tool a person used in 80% of ToolDex selection trials.</p>
+   <p class="f" data-f="1"><span class="emph">Which motion?</span><br>Gemini Robotics ER 1.6 predicted the approach but missed the repeated grinding strokes.</p>
+ </div></div>
+  <div class="cite"><a href="https://arxiv.org/html/2611.09036v1" target="_blank" rel="noopener">Elmoghany et al., ToolDex (2026)</a> · Table 3 and Fig. 5. Tool selection and trajectory prediction are separate tests.</div>
+</section>
+
+<section class="slide as" data-sec="Closing &amp; Future Work" data-title="How would you fold this reflector?">
+  <h2 class="st">How would you fold this reflector?</h2>
+  <div class="sb">
+ <p class="lead">The goal is to fit the reflector back into its small carrying bag.</p>
+ <div class="pair" style="margin-top:44px">
+   <figure><img src="img/reflector-0.jpg" style="width:100%;display:block" alt="A photographer holds an open reflector by its flexible rim."><figcaption>Where would you grip the rim? Which way would you twist?</figcaption></figure>
+   <figure class="f" data-f="1"><video class="deck-video" id="demo-reflector" src="media/reflector.mp4" poster="img/reflector-2.0.jpg" aria-label="Jason Lanier twists the rim and folds the loops over one another." preload="metadata" playsinline loop muted controls data-slide-autoplay data-video-group="demo-reflector" data-restart-on-show></video><figcaption>The twist brings the two loops together.</figcaption></figure>
+ </div>
+ <p class="line f" data-f="1" style="margin-top:35px"><span class="emph">Proposed test</span> &nbsp; Does one demonstration improve the robot’s success rate over a photo alone?</p></div>
+  <div class="cite"><a href="https://petapixel.com/2017/02/21/quick-tip-fold-reflector-one-easy-motion/" target="_blank" rel="noopener">Jason Lanier, via PetaPixel (2017)</a> · Human demonstration. The robot test is a proposal.</div>
+</section>
+
+<section class="slide as" data-sec="Closing &amp; Future Work" data-title="What if the spoon is missing?">
+  <h2 class="st">What if the spoon is missing?</h2>
+  <div class="sb">
+ <p class="lead">The robot needs to scoop candy from a bowl. What could replace the spoon?</p>
+ <div class="pair" style="margin-top:40px">
+ <figure><video class="deck-video" id="demo-spoon" src="media/spoon.mp4" poster="img/spoon-6.75.jpg" aria-label="A robot grips a wooden spoon and scoops candy from a bowl." preload="metadata" playsinline loop muted controls data-slide-autoplay data-video-group="demo-scoop"></video><figcaption>A wooden spoon</figcaption></figure>
+ <figure class="f" data-f="1"><video class="deck-video" id="demo-tray" src="media/tray.mp4" poster="img/tray-5.82.jpg" aria-label="A robot grips a paper food tray by the rim and uses it as a scoop." preload="metadata" playsinline loop muted controls data-slide-autoplay data-video-group="demo-scoop" data-restart-on-show></video><figcaption>A paper food tray</figcaption></figure>
+ </div>
+ <p class="line f" data-f="1" style="margin-top:36px">The robot can grip the rim and carry candy in the tray. <b>Would a flat sheet work?</b></p></div>
+  <div class="cite"><a href="https://toolanalogies.github.io/" target="_blank" rel="noopener">ToolAnalogy, Creative Robot Tool Use by Counterfactual Reasoning</a> · Figs. 2 and 5. The researchers tested variations in tool shape in simulation.</div>
+</section>
+
+<section class="slide as" data-sec="Closing &amp; Future Work" data-title="Which demonstration would you retrieve?">
+  <h2 class="st">Which demonstration would you retrieve?</h2>
+  <div class="sb">
+  <div class="split" style="grid-template-columns:690px 1fr;gap:60px">
+  <figure><img src="img/reflector-2.0.jpg" style="width:100%" alt="The photographer twists the reflector until the two loops overlap"><figcaption>The few seconds when the two loops form</figcaption></figure>
+  <div class="copy" style="gap:28px">
+   <p><span class="topic">WATCH</span>We trained on <b>10.99 million pairs</b> of human videos. How much could one more clip help at test time?</p>
+   <p class="f" data-f="1"><span class="topic">My bet</span>A robot learning to fold this reflector could use a clip of someone <b>folding a pop-up tent.</b></p>
+   <p class="f" data-f="2"><span class="topic">Proposed test</span>Keep the weights fixed. Show the robot a tent fold, a reflector opening or no video. Count successful folds.</p>
+  </div>
+ </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2610.14351" target="_blank" rel="noopener">Park et al., WATCH (2026)</a> &nbsp; · &nbsp; <a href="https://petapixel.com/2017/02/21/quick-tip-fold-reflector-one-easy-motion/" target="_blank" rel="noopener">Jason Lanier, via PetaPixel (2017)</a> · Cross-object retrieval is a proposed experiment.</div>
+</section>
+
+<section class="slide as" data-sec="Closing &amp; Future Work" data-title="What does language specify?">
+  <h2 class="st">What does language specify?</h2>
+  <div class="sb">
+ <table style="margin-top:8px"><thead><tr><th style="width:24%">System</th><th style="width:38%">Language input</th><th>What the model computes</th></tr></thead>
+ <tbody>
+ <tr><td class="name">Genie 4</td><td>Argon describes a move in a game of checkers.</td><td>Genie renders the next part of the scene.</td></tr>
+ <tr><td class="name">Seoul Drive Model</td><td>A user requests an ambulance with its siren on.</td><td>A program introduces the event. Drivers decide how to react.</td></tr>
+ <tr><td class="name">LaLa-World</td><td>Astra proposes a sequence of moves.</td><td>The predictor estimates the next visual features.</td></tr>
+ </tbody></table>
+ <p class="line" style="margin-top:46px"><span class="emph">Language specifies a change.</span> The model predicts the consequences from the current state.</p>
+ </div>
+  <div class="cite"><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" target="_blank" rel="noopener">Google DeepMind, Genie 4 (2026)</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Choi et al., Seoul Drive Model (2026)</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2610.27851" target="_blank" rel="noopener">Song et al., LaLa-World (2026)</a></div>
+</section>
+
+<section class="slide as" data-sec="Closing &amp; Future Work" data-title="Can the robot predict its next brushstroke?">
+  <h2 class="st">Can the robot predict its next brushstroke?</h2>
+  <div class="sb">
+ <div class="split" style="grid-template-columns:730px 1fr;gap:56px">
+ <figure><img src="img/astra-stroke.jpg" alt="The canvas early in the fourth attempt, before the bridge appears."><figcaption>Astra, fourth attempt. The sky is on the paper. The bridge is still missing.</figcaption></figure>
+ <div class="copy" style="font-size:26px;gap:27px">
+ <p><span class="topic">Proposed experiment</span>Give the model the target photo and the video so far. Nobody tells it the next stroke.</p>
+ <p class="f" data-f="1"><b>First, guess the move in words</b><br>“Paint the left tower.”<br>“Trace the road across the water.”</p>
+ <p class="f" data-f="2"><b>Then predict each stroke</b><br>Does this beat predicting the stroke directly, with the same number of rollouts? Measure the error at the brush’s first contact point.</p>
+ </div></div></div>
+  <div class="cite">Frame from <a href="https://thijs.net/projects/robot-painter" target="_blank" rel="noopener">Thijs Simonian, Bot Ross (2026)</a>. The proposed test uses no future frames as input. · Related: <a href="https://aclanthology.org/N18-1197/" target="_blank" rel="noopener">Andreas, Klein &amp; Levine, Learning with Latent Language (2018)</a></div>
+</section>
+
+<section class="slide as" data-sec="Closing &amp; Future Work" data-title="Real-time control under inference delay">
+  <h2 class="st">Real-time control under inference delay</h2>
+  <div class="sb">
+ <div class="split" style="grid-template-columns:770px 1fr;gap:48px;height:465px">
+  <figure><img src="img/rtc-throughput.png" style="display:block;width:100%" alt="Across six bimanual tasks, real-time chunking in green preserves average throughput as additional delay increases."/>
+  <figcaption style="margin-top:20px">Throughput across six tasks. The green line shows the robot executing one action sequence while the model prepares the next.</figcaption></figure>
+  <div class="copy" style="gap:23px">
+   <p><span class="topic">Control interval</span><b style="font-size:44px">20 ms</b> &nbsp; at 50 Hz</p>
+   <p><span class="topic">Total inference latency</span><b style="font-size:44px">139 ms</b> &nbsp; on the mobile setup</p>
+   <p>About seven control steps pass before a new prediction arrives.</p>
+  </div>
+ </div>
+ <p class="line f" data-f="1" style="border-top:1px solid #bbb;padding-top:20px;margin-top:15px">A robot can keep moving during inference. <b>How quickly can it change course if the tool slips?</b></p></div>
+  <div class="cite"><a href="https://arxiv.org/pdf/2506.07339" target="_blank" rel="noopener">Black, Galliker &amp; Levine, Real-Time Execution of Action Chunking Flow Policies (2025)</a> · §4.2, Fig. 6 and Table 2. π₀.₅ with RTC on an RTX 4090, 138.98 ms mean over 50 calls.</div>
+</section>
+
+<section class="slide as" data-sec="Closing &amp; Future Work" data-title="How many attempts can a robot afford?">
+  <h2 class="st">How many attempts can a robot afford?</h2>
+  <div class="sb">
+  <div class="split" style="grid-template-columns:785px 1fr;gap:60px">
+  <figure><img src="img/painting-four.jpg" alt="Several paintings of the Golden Gate Bridge laid out beside the robot arm"><figcaption>Four attempts at the same painting</figcaption></figure>
+  <div class="copy">
+   <p class="big">A coding agent can rerun a test each time it edits a file.</p>
+   <p>Each painting takes a fresh sheet of paper, paint and time at the robot.</p>
+   <p class="f" data-f="1"><b>What could the robot practice before we give it a fifth sheet?</b></p>
+  </div>
+ </div>
+  </div>
+  <div class="cite"><a href="https://thijs.net/projects/robot-painter" target="_blank" rel="noopener">Thijs Simonian, Bot Ross (2026)</a></div>
+</section>
+
+<section class="slide" data-sec="Closing &amp; Future Work" data-title="A world to practice in (Real → Sim → Real)">
+  <h2 class="st">A world to practice in <small>Real → Sim → Real</small></h2>
+  <div class="sb" style="top:134px">
+    <p class="wm-future-lead">Suppose the brush lands 5 mm to the right of the intended point.</p>
+    <div class="wm-loop">
+      <div class="wm-loop-node">
+        <svg viewBox="0 0 240 92" aria-hidden="true"><rect x="36" y="12" width="168" height="69" rx="6" fill="#F1F4F6" stroke="#8896A5" stroke-width="2"/><path d="M53 65L88 32L119 58L143 40L187 67" fill="none" stroke="#8896A5" stroke-width="3"/><circle cx="167" cy="29" r="8" fill="#C5D5E3"/><path d="M89 86H151" stroke="#8896A5" stroke-width="3"/></svg>
+        <h3>Measure the error</h3><p>Record the target and<br>the first contact.</p>
+      </div>
+      <div class="wm-loop-node sim">
+        <svg viewBox="0 0 240 92" aria-hidden="true"><path d="M28 65L112 20L212 55L131 87Z M28 65V22L112 0V20 M112 0L212 25V55 M112 20V0 M131 87V45L212 25 M28 22L131 45 M56 50L159 73 M84 35L186 64 M62 77L144 32 M96 86L180 44" fill="none" stroke="#B783A0" stroke-width="1.5"/><path d="M99 57V34L121 25L143 34V57L121 68Z M99 34L121 44L143 34 M121 44V68" fill="#F5DEEA" stroke="#A3587D" stroke-width="2"/></svg>
+        <h3>Recreate the miss</h3><p>Can the model predict<br>the same offset?</p>
+      </div>
+      <div class="wm-loop-node policy">
+        <svg viewBox="0 0 240 92" aria-hidden="true"><path d="M44 76H202M44 76V12" stroke="#87AD97" stroke-width="2"/><path d="M49 70L78 66L101 51L123 54L149 33L171 24L197 17" fill="none" stroke="#418467" stroke-width="4"/><circle cx="197" cy="17" r="5" fill="#418467"/><path d="M62 30H101M82 18V42" stroke="#A4C6B2" stroke-width="2"/></svg>
+        <h3>Try corrections</h3><p>Vary the approach<br>angle and position.</p>
+      </div>
+      <div class="wm-loop-node">
+        <svg viewBox="0 0 240 92" aria-hidden="true"><path d="M57 83H139M96 80V58L137 24L170 45" fill="none" stroke="#7D8E9E" stroke-width="12" stroke-linejoin="round"/><circle cx="96" cy="58" r="8" fill="#DDE6ED" stroke="#7D8E9E" stroke-width="2"/><circle cx="137" cy="24" r="8" fill="#DDE6ED" stroke="#7D8E9E" stroke-width="2"/><path d="M168 43L178 48L168 60M178 48L190 52L181 64" fill="none" stroke="#7D8E9E" stroke-width="4"/><rect x="176" y="71" width="23" height="16" rx="2" fill="#ECD7E3" stroke="#B783A0" stroke-width="2"/></svg>
+        <h3>Test on paper</h3><p>Try the best correction<br>on a fresh sheet.</p>
+      </div>
+    </div>
+    <div class="wm-loop-return"><span>Use the next measured error to update the simulator</span></div>
+    <div class="wm-future-questions f" data-f="1">
+      <div><h3>What must the simulator get right?</h3><p>Which correction moves the tip closer to the target?<br>Check the ranking on real paper.</p></div>
+      <div><h3>What should we practice next?</h3><p>Repeat the cases where the predicted correction<br>made the real error worse.</p></div>
+    </div>
+  </div>
+  <div class="cite" style="font-size:16px;left:64px">Proposed experiment · The 5 mm offset is hypothetical.  &nbsp; · &nbsp; <a href="https://thijs.net/projects/robot-painter" target="_blank" rel="noopener">Thijs Simonian, Bot Ross (2026)</a></div>
+</section>
+
+<section class="slide as" data-sec="Closing &amp; Future Work" data-title="Where will the next brushstroke land?">
+  <h2 class="st">Where will the next brushstroke land?</h2>
+  <div class="sb">
+  <div class="split" style="grid-template-columns:600px 1fr;gap:56px">
+  <div class="copy" style="gap:24px">
+   <p class="big" style="text-wrap:balance">“Move the left tower a little to the right.”</p>
+   <p class="f" data-f="1"><span class="topic" style="color:#345da5">Simulate <small>Seoul World Model · Seoul Drive Model</small></span>Rehearse the stroke where a miss is free.</p>
+   <p class="f" data-f="2"><span class="topic" style="color:#087666">Plan <small>LaLa-World</small></span>Compare a few candidate strokes before choosing one.</p>
+   <p class="f" data-f="3"><span class="topic" style="color:#9d3f6b">Act <small>WATCH</small></span>Predict where the tip will land while there’s still time to adjust.</p>
+   <p class="f" data-f="4" style="border-top:1px solid #bbb;padding-top:20px"><b>Try many times in the model. Paint once.</b></p>
+  </div>
+  <figure><img src="img/astra-final.jpg" alt="The robot arm paints a tower of the Golden Gate Bridge"><figcaption>Attempt four. On a fifth try, we could measure whether the correction brought the tip closer.</figcaption></figure>
+ </div>
+  </div>
+  <div class="cite"><a href="https://thijs.net/projects/robot-painter" target="_blank" rel="noopener">Thijs Simonian, Bot Ross (2026)</a></div>
+</section>
+
+<section class="slide cover" data-sec="Closing &amp; Future Work" data-title="Thanks! Questions?">
+  <h1 class="cv-title">World Models for<br>Trustworthy Physical AI</h1>
+  <p class="cv-name"><b>Thanks! Questions?</b></p>
+  <a class="cv-link" href="https://sangdooyun.github.io/" target="_blank" rel="noopener">https://sangdooyun.github.io/</a>
+  <img class="cv-logo" src="img/naver_ai.png" alt="NAVER AI">
+</section>
+<!-- /SLIDES -->
+</div>
+<script src="common/chapters.js"></script>
+<script src="common/anim.js"></script>
+<script src="common/charts.js"></script>
+<script src="common/kv_anim.js"></script>
+<script src="common/media.js"></script>
+<script src="common/deck.js"></script>
+</body>
+</html>

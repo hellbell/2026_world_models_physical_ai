@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Part 1: Simulate | World Models for Trustworthy Physical AI</title>
+<link rel="stylesheet" href="common/deck.css">
+<link rel="stylesheet" href="common/ti.css">
+<link rel="stylesheet" href="common/media.css">
+</head>
+<body>
+<!--
+  Part 1: Simulate — Grounded, causal, and real-time world simulation
+-->
+<div id="stage">
+<!-- SLIDES -->
+<section class="slide as" data-sec="Part 1: Simulate" data-title="Simulate">
+  <div class="section"><div><p class="secnum" style="color:#345da5">Part 1</p><h2>Simulate</h2><p class="q">An ambulance approaches from behind. Will the car ahead move over?</p><p class="work">Seoul World Models 1 and 2<br>Seoul Drive Model</p></div>
+  <img src="img/intro-seoul.jpg" alt="Simulated aerial view over Jamsil, Seoul" style=""></div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.05086" target="_blank" rel="noopener">Park et al., Seoul World Model 2 (2026)</a> · Jamsil</div>
+</section>
+
+<section class="slide paper" data-sec="Part 1: Simulate" data-title="Seoul World Model (ECCV’26 Spotlight)">
+  <p class="venue">ECCV’26 <span class="red">Spotlight</span></p>
+  <h2><b>Seoul World Model:</b> Grounding World Simulation Models in a Real-World Metropolis</h2>
+  <div class="authors" style="gap:14px 34px;top:450px">
+    <div><b>Junyoung Seo*</b><span>KAIST AI</span></div><div><b>Hyunwook Choi*</b><span>KAIST AI</span></div><div><b>Minkyung Kwon</b><span>KAIST AI</span></div><div><b>Jinhyeok Choi</b><span>KAIST AI</span></div><div><b>Siyoon Jin</b><span>KAIST AI</span></div><div><b>Gayoung Lee</b><span>NAVER AI Lab</span></div><div><b>Junho Kim</b><span>NAVER AI Lab</span></div>
+    <div><b>JoungBin Lee</b><span>KAIST AI</span></div><div><b>Geonmo Gu</b><span>NAVER AI Lab</span></div><div><b>Dongyoon Han</b><span>NAVER AI Lab</span></div><div><b class="me">Sangdoo Yun</b><span>NAVER AI Lab</span></div><div><b>Seungryong Kim<sup>†</sup></b><span>KAIST AI</span></div><div><b>Jin-Hwa Kim<sup>†</sup></b><span>NAVER AI Lab</span></div>
+  </div>
+  <div class="links"><span><a href="https://arxiv.org/abs/2603.15583" target="_blank" rel="noopener">arXiv:2603.15583</a></span><span><a href="https://seoul-world-model.github.io/" target="_blank" rel="noopener">seoul-world-model.github.io</a></span><span>* equal contribution</span><span>† co-corresponding</span></div>
+</section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="What changes as the camera travels across Seoul?">
+  <h2 class="st">What changes as the camera travels across Seoul?</h2>
+  <div class="sb" style="display:grid;grid-template-columns:830px 1fr;gap:44px;align-items:start;top:136px">
+    <img class="fig" src="img/swm_fig1.webp" alt="Two routes on a Seoul map, 1.8 km and 1.2 km, with generated frames along each route; mid-route text prompts light a car on fire and make Godzilla appear between skyscrapers." style="width:830px">
+    <div class="col" style="gap:26px;padding-top:40px">
+      <div><p class="lead" style="color:#666">Goal:</p>
+        <ul class="b sm" style="margin-top:10px"><li>Consistent long-video generation</li><li>Grounded in the real world</li></ul></div>
+      <div><p class="lead" style="color:#666">Challenges:</p>
+        <ul class="b sm" style="margin-top:10px"><li class="f">1. hallucination</li><li class="f">2. cost to train a city</li><li class="f">3. adapt to a changing world</li></ul></div>
+    </div>
+  </div>
+<div class="cite"><a href="https://arxiv.org/abs/2603.15583" target="_blank" rel="noopener">Seo et al., Seoul World Model (ECCV 2026)</a></div></section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="Street views along the camera path">
+  <h2 class="st">Street views along the camera path</h2>
+  <div class="sb" style="top:124px">
+    <div style="display:flex;justify-content:center;align-items:center;gap:18px;height:76px">
+      <div class="frame" style="position:relative;width:58px;height:76px;flex:none" aria-hidden="true"><img src="img/swm-video/streetview.webp" alt="" style="position:absolute;width:720px;max-width:none;height:404px;left:-43px;top:-318px"></div>
+      <div style="font-size:27px;line-height:1.3;text-align:center;color:#444">Geographic Coordinate,<br>Camera Actions</div>
+    </div>
+    <svg viewBox="0 0 220 34" width="220" height="34" style="display:block;margin:0 auto" aria-hidden="true"><defs><marker id="swm-grounding-in" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 L2 3.5Z" fill="#888"/></marker></defs><path d="M214 29 C185 1 35 1 7 29" fill="none" stroke="#888" stroke-width="2" marker-end="url(#swm-grounding-in)"/></svg>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start">
+      <figure style="margin:0"><video class="deck-video" loop id="swm-streetview-video" controls muted playsinline preload="metadata" poster="img/swm-video/streetview.webp" src="media/swm-streetview.mp4" data-poster-time="0.5" data-slide-autoplay data-video-group="swm-grounding" aria-label="NAVER street-view recording of a Seoul street"></video><figcaption style="font-size:26px;line-height:1.4;text-align:center;margin-top:8px;color:#555">Street-View Dataset</figcaption></figure>
+      <figure style="margin:0"><video class="deck-video" loop id="swm-generated-video" controls muted playsinline preload="metadata" poster="img/swm-video/generated.webp" src="media/swm-generated.mp4" data-poster-time="0.5" data-slide-autoplay data-video-group="swm-grounding" aria-label="Street scenes generated by Seoul World Model"></video><figcaption style="font-size:26px;line-height:1.4;text-align:center;margin-top:8px;color:#555">Generated Video</figcaption></figure>
+    </div>
+    <svg viewBox="0 0 220 36" width="220" height="36" style="display:block;margin:-12px auto 0" aria-hidden="true"><defs><marker id="swm-grounding-out" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 L2 3.5Z" fill="#888"/></marker></defs><path d="M6 6 C35 36 185 36 213 6" fill="none" stroke="#888" stroke-width="2" marker-end="url(#swm-grounding-out)"/></svg>
+    <div style="font-size:28px;line-height:1.3;font-weight:500;text-align:center;color:#444;margin-top:12px">Retrieval-Augmented Generation (RAG)-based<br>World Simulation</div>
+  </div>
+<div class="cite"><a href="https://arxiv.org/abs/2603.15583" target="_blank" rel="noopener">Seo et al., Seoul World Model (ECCV 2026)</a></div></section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="SWM 1 method: retrieval-augmented conditioning">
+  <h2 class="st">Method <small>retrieval-augmented conditioning</small></h2>
+  <div class="sb swmw" style="top:128px;display:grid;grid-template-columns:900px 1fr;gap:30px;align-items:start">
+    <div>
+      <div class="swmw-fig">
+        <img class="fig" src="img/swm_method.png" alt="Original SWM architecture: user inputs and camera motion query a geo-indexed street-view database; geometric reprojection, semantic references and virtual lookahead condition the autoregressive video diffusion transformer." style="display:block;width:900px">
+        <svg viewBox="0 0 1382 714" preserveAspectRatio="none" aria-hidden="true">
+          <g class="f k1" data-f="1"><rect x="218" y="12" width="200" height="192" rx="14"/><circle cx="218" cy="12" r="28"/><text x="218" y="25">1</text></g>
+          <g class="f k2" data-f="2"><rect x="444" y="44" width="422" height="138" rx="14"/><circle cx="444" cy="44" r="28"/><text x="444" y="57">2</text></g>
+          <g class="f k3" data-f="3"><rect x="892" y="44" width="484" height="114" rx="14"/><circle cx="892" cy="44" r="28"/><text x="892" y="57">3</text></g>
+          <g class="f k4" data-f="4"><rect x="486" y="220" width="890" height="200" rx="14"/><rect x="184" y="452" width="1192" height="176" rx="14"/><circle cx="184" cy="452" r="28"/><text x="184" y="465">4</text></g>
+          <g class="f k5" data-f="5"><rect x="12" y="24" width="208" height="172" rx="14"/><path class="hl" d="M118 198 V580 H184"/><circle cx="12" cy="24" r="28"/><text x="12" y="37">5</text></g>
+        </svg>
+      </div>
+      <div class="swmw-cap">
+        <p class="k0">Real street views, retrieved along the camera path, ground every generated chunk.</p>
+        <p class="f k1" data-f="1"><b>1. User input</b>A starting location (latitude, longitude) and camera motion from the keyboard and mouse.</p>
+        <p class="f k2" data-f="2"><b>2. Camera trajectory</b>The motion becomes the target camera path for the next video chunk.</p>
+        <p class="f k3" data-f="3"><b>3. Street-view retrieval</b>Street views near that path come from a geo-indexed database.</p>
+        <p class="f k4" data-f="4"><b>4. Into the AR video diffusion model</b>Warped views (geometric), raw references (semantic) and a lookahead view condition each chunk.</p>
+        <p class="f k5" data-f="5"><b>5. Text prompt</b>The prompt enters the same model, so text can set the scene, the time of day or events.</p>
+      </div>
+    </div>
+    <figure style="margin:0"><video class="deck-video" id="swm-retrieval-video" controls muted loop playsinline preload="metadata" poster="img/swm-video/retrieval.webp" src="media/swm-retrieval.mp4" data-poster-time="6.55" data-slide-autoplay aria-label="SWM retrieval demonstration with a generated frame, trajectory map, point cloud, retrieved references and lookahead sink"></video><figcaption style="font-size:23px;line-height:1.35;color:var(--s-gray);margin-top:8px;text-align:center">Retrieved references and lookahead sink</figcaption></figure>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2603.15583" target="_blank" rel="noopener">Seoul World Model (Seo et al., ECCV’26 Spotlight)</a></div>
+</section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="Seoul World Model 1 in action">
+  <h2 class="st">Seoul World Model in action</h2>
+  <div class="sb" style="top:112px;display:grid;grid-template-columns:1fr 1fr;gap:16px 48px;align-content:start">
+    <figure style="margin:0 auto;width:500px">
+      <video class="deck-video" loop id="swm-free-walking-video" controls muted playsinline preload="metadata" poster="img/swm-video/free-walking.webp" src="media/swm-free-walking.mp4" data-poster-time="0.5" data-slide-autoplay data-video-group="swm-demos" aria-label="Seoul World Model free-walking demonstration"></video>
+      <figcaption style="font-size:24px;line-height:1.3;text-align:center;margin-top:6px;color:#555">Free walking</figcaption>
+    </figure>
+    <figure style="margin:0 auto;width:500px">
+      <video class="deck-video" loop id="swm-long-video" controls muted playsinline preload="metadata" poster="img/swm-video/long-vid.webp" src="media/swm-long-vid.mp4" data-poster-time="0.5" data-slide-autoplay data-video-group="swm-demos" aria-label="Seoul World Model long-horizon generation with a trajectory map"></video>
+      <figcaption style="font-size:24px;line-height:1.3;text-align:center;margin-top:6px;color:#555">Long-horizon generation</figcaption>
+    </figure>
+    <figure style="grid-column:1/-1;margin:0 auto;width:500px">
+      <video class="deck-video" loop id="swm-text-prompt-video" controls muted playsinline preload="metadata" poster="img/swm-video/text-prompt.webp" src="media/swm-text-prompt.mp4" data-poster-time="0.5" data-slide-autoplay data-video-group="swm-demos" aria-label="Seoul World Model generated scenes controlled by text prompts"></video>
+      <figcaption style="font-size:24px;line-height:1.3;text-align:center;margin-top:6px;color:#555">Text-prompt control</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide paper" data-sec="Part 1: Simulate" data-title="Seoul World Model 2 (arXiv’26)">
+  <p class="venue">arXiv’26</p>
+  <h2><b>Seoul World Model 2:</b> Agentic Simulation of a Real City from Ground to Sky</h2>
+  <div class="lw-auth">
+    <p>Geon Yeong Park&ensp; Gayoung Lee&ensp; Jungho Lee&ensp; Minhyeok Heo&ensp; Minkyung Kwon<br>Hyunwook Choi&ensp; Junho Kim&ensp; Jong Chul Ye&ensp; Sujung Kim&ensp; Jin-Hwa Kim</p>
+    <p class="aff">NAVER AI Lab, NAVER LABS, KAIST</p>
+  </div>
+  <div class="sdm-strip" aria-hidden="true">
+    <img src="img/swm2-video/comp_flood.jpg" alt=""><img src="img/swm2-video/a2s_jamsil.jpg" alt=""><img src="img/swm2-video/comp_season.jpg" alt=""><img src="img/swm2-video/insa_lamps.jpg" alt="">
+  </div>
+  <div class="links"><span><a href="https://arxiv.org/abs/2612.05086" target="_blank" rel="noopener">arXiv:2612.05086</a></span><span><a href="https://seoul-world-model-2.github.io/" target="_blank" rel="noopener">seoul-world-model-2.github.io</a></span></div>
+</section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="SWM 2 = SWM 1 + an agent">
+  <h2 class="st">SWM 2 = SWM 1 + an agent</h2>
+  <div class="sb" style="top:128px">
+    <p class="lead" style="font-size:27px">An agent plans the event, works out the physics and edits the street views. <b>Then the model renders.</b></p>
+    <figure style="margin:16px auto 0;width:1000px">
+      <video class="deck-video" loop id="swm2-method-video" controls muted playsinline preload="metadata" poster="img/swm2-video/method_clip.jpg" src="media/swm2-method_clip.mp4" data-slide-autoplay aria-label="The SWM 2 agent plans an overpass collapse: it reads the request, reasons about the physics and edits retrieved references into simulation drafts with a timed caption."></video>
+    </figure>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.05086" target="_blank" rel="noopener">Seoul World Model 2 (Park et al., 2026)</a>; seoul-world-model-2.github.io</div>
+</section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="Flood depth and sunrise angles over Namsan">
+  <h2 class="st">Flood depth and sunrise angles over Namsan</h2>
+  <div class="sb" style="top:132px">
+    <p class="lead" style="font-size:26px">The agent computes flood levels and sun positions from map and weather data before generating video.</p>
+    <div class="swm2-two" style="margin-top:34px">
+      <figure>
+        <video class="deck-video" loop id="swm2-flood-video" controls muted playsinline preload="metadata" poster="img/swm2-video/comp_flood.jpg" src="media/swm2-comp_flood.mp4" data-slide-autoplay data-video-group="swm2-ground" aria-label="Namsan Mountain flood simulation comparing input, 50 mm/h, 100 mm/h, and 140 mm/h rainfall levels derived from terrain elevation."></video>
+        <figcaption><b>Namsan flood (50 / 100 / 140 mm/h)</b> computed from local terrain elevation.</figcaption>
+      </figure>
+      <figure>
+        <video class="deck-video" loop id="swm2-season-video" controls muted playsinline preload="metadata" poster="img/swm2-video/comp_season.jpg" src="media/swm2-comp_season.mp4" data-slide-autoplay data-video-group="swm2-ground" aria-label="Four seasonal sunrises over Namsan Mountain with NOAA-computed sun azimuth and elevation."></video>
+        <figcaption><b>Four seasons over Namsan</b> with NOAA sun angle within <b>1.3°</b> median error.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.05086" target="_blank" rel="noopener">Seoul World Model 2 (Park et al., 2026)</a>; seoul-world-model-2.github.io</div>
+</section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="SWM 2 in action: ground to sky">
+  <h2 class="st">Seoul World Model 2 in action <small>ground to sky</small></h2>
+  <div class="sb" style="top:114px">
+    <div class="swm2-grid">
+      <figure>
+        <video class="deck-video" loop id="swm2-a2s-video" controls muted playsinline preload="metadata" poster="img/swm2-video/a2s_jamsil.jpg" src="media/swm2-a2s_jamsil.mp4" data-slide-autoplay data-video-group="swm2-demos" aria-label="Continuous aerial-to-street descent over Jamsil, Seoul in a single video."></video>
+        <figcaption><b>Aerial to street</b> (Jamsil, Seoul)</figcaption>
+      </figure>
+      <figure>
+        <video class="deck-video" loop id="swm2-tree-video" controls muted playsinline preload="metadata" poster="img/swm2-video/g_jamsil_tree.jpg" src="media/swm2-g_jamsil_tree.mp4" data-slide-autoplay data-video-group="swm2-demos" aria-label="Typhoon tree fall simulation on a real street in Jamsil, Seoul."></video>
+        <figcaption><b>Street simulation</b> (Typhoon, Jamsil)</figcaption>
+      </figure>
+      <figure>
+        <video class="deck-video" loop id="swm2-lamps-video" controls muted playsinline preload="metadata" poster="img/swm2-video/insa_lamps.jpg" src="media/swm2-insa_lamps.mp4" data-slide-autoplay data-video-group="swm2-demos" aria-label="Insadong night street simulation with five street lamps placed and verified for road brightness."></video>
+        <figcaption><b>Street-lamp placement</b> (Insadong, night)</figcaption>
+      </figure>
+      <figure>
+        <video class="deck-video" loop id="swm2-eclipse-video" controls muted playsinline preload="metadata" poster="img/swm2-video/a_eclipse_tot.jpg" src="media/swm2-a_eclipse_tot.mp4" data-slide-autoplay data-video-group="swm2-demos" aria-label="District-wide aerial simulation of a total eclipse over Gwangalli, Busan."></video>
+        <figcaption><b>District-wide aerial</b> (Total eclipse, Busan)</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.05086" target="_blank" rel="noopener">Seoul World Model 2 (Park et al., 2026)</a>; seoul-world-model-2.github.io</div>
+</section>
+
+<section class="slide paper" data-sec="Part 1: Simulate" data-title="Seoul Drive Model (arXiv’26)">
+  <p class="venue">arXiv’26</p>
+  <h2><b>Seoul Drive Model:</b> Turning Real-World Streets into Programmable Driving Worlds</h2>
+  <div class="lw-auth"><p>Hyunwook Choi&emsp;Jungho Lee&emsp;Hyunsung Kim&emsp;Dahyun Chung&emsp;Geon Yeong Park<br>Seungryong Kim&emsp;Jin-Hwa Kim&emsp;Dongyoon Han&emsp;<b class="me">Sangdoo Yun</b></p><p class="aff">KAIST AI, NAVER AI Lab, SNU AIIS</p></div>
+  <div class="links"><a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">arXiv:2612.11222</a> · <a href="https://seoul-drive-model.github.io/" target="_blank" rel="noopener">seoul-drive-model.github.io</a></div>
+  <div class="sdm-strip" aria-hidden="true">
+    <img src="img/sdm-video/ambulance-ego.webp" alt=""><img src="img/sdm-video/tunnel.webp" alt=""><img src="img/sdm-video/building.webp" alt=""><img src="img/sdm-video/skip-snow.jpg" alt="">
+  </div>
+</section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="Who decides whether to yield?">
+  <h2 class="st">Who decides whether to yield?</h2>
+  <div class="sb swmw" style="top:136px">
+    <p class="lead" style="font-size:27px">“An ambulance approaches from behind with its siren on.”</p>
+    <div class="swmw-fig x2" style="margin-top:16px">
+      <img class="fig" src="img/sdm/fig1_emergency.webp" alt="Seoul Drive Model, emergency-vehicle example. Request: an ambulance with its siren on comes up from behind the ego client in its lane. The server agent’s program adds the ambulance and defines a new siren API; a client agent that observes the siren behind it changes lanes to the right; the scene is rendered over time from the ambulance’s view and from the ego client’s view." style="display:block;width:1312px">
+      <svg viewBox="0 0 2758 752" preserveAspectRatio="none" aria-hidden="true">
+        <g class="f k1" data-f="1"><rect x="33" y="165" width="625" height="290" rx="18"/><circle cx="33" cy="165" r="42"/><text x="33" y="184">1</text></g>
+        <g class="f k2" data-f="2"><rect x="33" y="480" width="625" height="210" rx="18"/><rect x="960" y="300" width="300" height="190" rx="18"/><circle cx="33" cy="480" r="42"/><text x="33" y="499">2</text></g>
+        <g class="f k3" data-f="3"><rect x="1290" y="112" width="1452" height="596" rx="18"/><circle cx="1290" cy="112" r="42"/><text x="1290" y="131">3</text></g>
+      </svg>
+    </div>
+    <div class="swmw-cap">
+      <p class="k0">The request says nothing about how the driver should react.</p>
+      <p class="f k1" data-f="1"><b>1. A server agent writes the program</b>It adds the ambulance to the traffic simulation and defines a new siren API.</p>
+      <p class="f k2" data-f="2"><b>2. Client agents react on their own</b>A nearby driver hears the siren and pulls over, without being told the request.</p>
+      <p class="f k3" data-f="3"><b>3. The same world from any vehicle</b>Rendered on the real street, from the ambulance and from the ego vehicle.</p>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Seoul Drive Model (Choi et al., 2026)</a>; seoul-drive-model.github.io</div>
+</section>
+
+<section class="slide as" data-sec="Part 1: Simulate" data-title="The program specifies the siren">
+  <h2 class="st">The program specifies the siren</h2>
+  <div class="sb">
+ <div class="split" style="grid-template-columns:705px 1fr;gap:60px">
+ <figure><img src="img/sdm-program.jpg" style="width:100%" alt="Server program adds an ambulance 45 m behind at 85 km/h and emits a siren every second within 100 m."><figcaption>Server program from the Seoul Drive Model demo</figcaption></figure>
+ <div class="copy">
+  <p><span class="topic">Code World Model</span>A coding agent writes rules that update a persistent world state. A video model renders the result.</p>
+  <p><span class="topic">Seoul Drive Model</span>The server adds an ambulance to a running traffic simulation. Cars within 100 m receive a siren cue.</p>
+  <p class="f" data-f="1"><b>Each driver sees local observations. Only the server reads the request.</b></p>
+ </div></div></div>
+  <div class="cite"><a href="https://arxiv.org/abs/2608.25927" target="_blank" rel="noopener">Chen et al., Code World Model (2026)</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Choi et al., Seoul Drive Model (2026)</a>, §3.1</div>
+</section>
+
+<section class="slide as" data-sec="Part 1: Simulate" data-title="Will the ambulance get through?">
+  <h2 class="st">Will the ambulance get through?</h2>
+  <div class="sb">
+ <p class="lead">Both simulations start with the same request. The camera rides with the ambulance.</p>
+ <div class="pair" style="margin:38px 0 13px"><p><b>Rule-based driving</b></p><p><b>Driving with client agents</b></p></div>
+ <video class="deck-video" id="sdm-siren-pair" controls playsinline muted loop data-slide-autoplay preload="metadata" poster="img/sdm-siren-pair.jpg" src="media/sdm-siren-pair.mp4" aria-label="Synchronized ambulance views. The lane stays blocked on the left and clears on the right."></video>
+ <div class="pair f" data-f="1" style="margin-top:23px"><p>The white car stays in the lane.</p><p class="emph">The cars make room for the ambulance.</p></div></div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Choi et al., Seoul Drive Model (2026)</a> · <a href="https://seoul-drive-model.github.io/" target="_blank" rel="noopener">Ambulance demo, synchronized views</a></div>
+</section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="How the traffic state drives video generation">
+  <h2 class="st">How the traffic state drives video generation</h2>
+  <div class="sb swmw" style="top:128px">
+    <div class="swmw-fig x2">
+      <img class="fig" src="img/sdm/fig2_pipeline.webp" alt="Seoul Drive Model pipeline. Left, interactive agentic driving simulation: the user input and request go to a server agent that writes a traffic-simulator program on top of real road maps, signal plans and traffic volumes of Seoul; client agents observe, act and update the shared state. Right, state- and street-conditioned video generation: the rendered state, warped and unwarped street-view references and the Consensus Cache of object appearances and a scene frame condition a video diffusion transformer that generates the video." style="display:block;width:1312px">
+      <svg viewBox="0 0 2758 1077" preserveAspectRatio="none" aria-hidden="true">
+        <g class="f k1" data-f="1"><rect x="33" y="70" width="416" height="393" rx="18"/><circle cx="33" cy="70" r="42"/><text x="33" y="89">1</text></g>
+        <g class="f k2" data-f="2"><rect x="33" y="462" width="416" height="232" rx="18"/><circle cx="33" cy="462" r="42"/><text x="33" y="481">2</text></g>
+        <g class="f k3" data-f="3"><rect x="33" y="713" width="416" height="340" rx="18"/><circle cx="33" cy="713" r="42"/><text x="33" y="732">3</text></g>
+        <g class="f k4" data-f="4"><rect x="463" y="772" width="682" height="283" rx="18"/><rect x="713" y="441" width="392" height="278" rx="18"/><circle cx="463" cy="772" r="42"/><text x="463" y="791">4</text></g>
+        <g class="f k5" data-f="5"><rect x="1857" y="215" width="866" height="185" rx="18"/><rect x="1188" y="548" width="1536" height="518" rx="18"/><circle cx="1188" cy="548" r="42"/><text x="1188" y="567">5</text></g>
+        <g class="f k6" data-f="6"><rect x="1476" y="77" width="374" height="358" rx="18"/><circle cx="1476" cy="77" r="42"/><text x="1476" y="96">6</text></g>
+      </svg>
+    </div>
+    <div class="swmw-cap" style="height:82px">
+      <p class="k0">One shared world: a traffic simulation decides what happens, a video model renders how it looks.</p>
+      <p class="f k1" data-f="1"><b>1. What-if request</b>Natural language, for any vehicle and any start time.</p>
+      <p class="f k2" data-f="2"><b>2. Server agent</b>Writes an executable program for the request, and revises it when the event does not happen.</p>
+      <p class="f k3" data-f="3"><b>3. Real Seoul traffic</b>Lane-level road maps, signal data and measured traffic volumes.</p>
+      <p class="f k4" data-f="4"><b>4. Client agents</b>Drive the nearby vehicles and react only to what they observe: yield, change lanes, brake.</p>
+      <p class="f k5" data-f="5"><b>5. Rendering</b>The simulated state and retrieved street views condition a video diffusion model.</p>
+      <p class="f k6" data-f="6"><b>6. Consensus Cache</b>Shared vehicle and scene appearance keeps separately generated views consistent.</p>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Seoul Drive Model (Choi et al., 2026)</a>; seoul-drive-model.github.io</div>
+</section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="Seoul Drive Model: real traffic grounding">
+  <h2 class="st">Traffic grounded in Seoul maps, signals, and demand</h2>
+  <div class="sb" style="top:124px">
+    <p class="lead" style="font-size:25px">Simulated on Seoul’s lane-level road map with the signal plans, speed limits, and traffic volume of that hour.</p>
+    <div class="sdm-grid2">
+      <figure><video class="deck-video" id="sdm-traffic-gangnam" muted loop playsinline preload="metadata" poster="img/sdm-video/traffic-gangnam.jpg" src="media/sdm-traffic-gangnam.mp4" data-slide-autoplay data-video-group="sdm-traffic" aria-label="Gangnam-daero at 07:54 morning rush hour with measured volume of 2,895 vehicles per hour and 24.8 km/h speed."></video><figcaption><b>Gangnam rush hour</b> (2,895 veh/h measured at 07:54)</figcaption></figure>
+      <figure><video class="deck-video" id="sdm-traffic-signal" muted loop playsinline preload="metadata" poster="img/sdm-video/traffic-signal.jpg" src="media/sdm-traffic-signal.mp4" data-slide-autoplay data-video-group="sdm-traffic" aria-label="Waiting at a red intersection light while cross-traffic turns green according to the real signal plan."></video><figcaption><b>Traffic signals</b> (red-light phase from intersection plan)</figcaption></figure>
+      <figure><video class="deck-video" id="sdm-traffic-school" muted loop playsinline preload="metadata" poster="img/sdm-video/traffic-school.jpg" src="media/sdm-traffic-school.mp4" data-slide-autoplay data-video-group="sdm-traffic" aria-label="Driving through a marked Seoul school zone at 29.3 km/h under the 30 km/h speed limit."></video><figcaption><b>School zone</b> (30 km/h speed limit compliance)</figcaption></figure>
+      <figure><video class="deck-video" id="sdm-traffic-uturn" muted loop playsinline preload="metadata" poster="img/sdm-video/traffic-uturn.jpg" src="media/sdm-traffic-uturn.mp4" data-slide-autoplay data-video-group="sdm-traffic" aria-label="Making a U-turn at a designated U-turn zone from the lane-level road map."></video><figcaption><b>Map U-turn</b> (turning at the marked U-turn zone)</figcaption></figure>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Seoul Drive Model (Choi et al., 2026)</a>; seoul-drive-model.github.io</div>
+</section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="Seoul Drive Model: programmable scenarios">
+  <h2 class="st">Programmable what-if scenarios on real streets</h2>
+  <div class="sb" style="top:124px">
+    <div class="sdmx">
+      <figure class="c1"><video class="deck-video tlong" id="sdm-traffic-long" muted loop playsinline preload="metadata" poster="img/sdm-video/traffic-long.jpg" src="media/sdm-traffic-long.mp4" data-slide-autoplay data-video-group="sdm-prog" aria-label="1.53 km city loop in Yeongdeungpo at 5x speed: a tour bus ahead catches fire, and a fire truck from the nearest station arrives and sprays water on the burning bus before the car returns."></video><figcaption><b>1.53 km loop with emergency response:</b> bus catches fire; fire truck arrives from nearby station</figcaption></figure>
+      <figure class="c2 f" data-f="1"><video class="deck-video p26" id="sdm-prog-wrongway" muted loop playsinline preload="metadata" poster="img/sdm-video/prog-wrongway.jpg" src="media/sdm-prog-wrongway.mp4" data-slide-autoplay data-restart-on-show data-video-group="sdm-prog" aria-label="Wrong-way red car on Olympic-daero chased by a police car: camera car view, police car view, top-down simulation, and scenario timeline."></video><figcaption><b>Wrong-way chase (Olympic-daero):</b> camera car and pursuing police car views</figcaption></figure>
+      <figure class="c3 f" data-f="2"><video class="deck-video p26" id="sdm-prog-tunnel" muted loop playsinline preload="metadata" poster="img/sdm-video/prog-tunnel.jpg" src="media/sdm-prog-tunnel.mp4" data-slide-autoplay data-restart-on-show data-video-group="sdm-prog" aria-label="A car crashes into a stopped bus at the Seoripul Tunnel entrance: ego car changes lanes left to pass, shown alongside the crash car view and simulation."></video><figcaption><b>Seoripul Tunnel entrance crash:</b> ego vehicle merges left around the bus collision</figcaption></figure>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Seoul Drive Model (Choi et al., 2026)</a>; seoul-drive-model.github.io</div>
+</section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="Seoul Drive Model: one world from any view">
+  <h2 class="st">One world, seen from any viewpoint</h2>
+  <div class="sb" style="top:124px">
+    <p class="lead" style="font-size:25px">Consensus Cache warps shared vehicle appearances and scene frames into any vehicle, pedestrian, or CCTV.</p>
+    <div class="sdmx sm">
+      <div class="c1 sdm-layer">
+        <div class="sdm-pair">
+          <figure><video class="deck-video" id="sdm-multi-person" muted loop playsinline preload="metadata" poster="img/sdm-video/multi-person.jpg" src="media/sdm-multi-person.mp4" data-slide-autoplay data-video-group="sdm-multi" aria-label="A crosswalk seen separately from a stopped vehicle and from a pedestrian, alongside the top-down simulation."></video><figcaption><b>Vehicle &amp; crosswalk pedestrian</b></figcaption></figure>
+          <figure><video class="deck-video" id="sdm-multi-cctv" muted loop playsinline preload="metadata" poster="img/sdm-video/multi-cctv.jpg" src="media/sdm-multi-cctv.mp4" data-slide-autoplay data-video-group="sdm-multi" aria-label="A U-turn seen separately from the car and from a fixed roadside CCTV camera on a 6 m pole."></video><figcaption><b>Car &amp; 6 m roadside CCTV</b></figcaption></figure>
+        </div>
+      </div>
+      <figure class="c2 f" data-f="1"><video class="deck-video macc" id="sdm-multi-accident" muted loop playsinline preload="metadata" poster="img/sdm-video/multi-accident.jpg" src="media/sdm-multi-accident.mp4" data-slide-autoplay data-restart-on-show data-video-group="sdm-multi" aria-label="A rear-end collision rendered separately from our car’s front camera and the lead truck’s front and rear cameras."></video><figcaption><b>Collision from both vehicles:</b> ego front camera and lead vehicle front &amp; rear cameras</figcaption></figure>
+      <figure class="c3 f" data-f="2"><video class="deck-video msw" id="sdm-multi-switch" muted loop playsinline preload="metadata" poster="img/sdm-video/multi-switch.jpg" src="media/sdm-multi-switch.mp4" data-slide-autoplay data-restart-on-show data-video-group="sdm-multi" aria-label="Switching the active camera from the ego vehicle to the car ahead and then to the ambulance along one continuous simulation clock."></video><figcaption><b>Switching vehicles on one clock:</b> ego car → car ahead → approaching ambulance</figcaption></figure>
+    </div>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Seoul Drive Model (Choi et al., 2026)</a>; seoul-drive-model.github.io</div>
+</section>
+
+<section class="slide" data-sec="Part 1: Simulate" data-title="Event, causal and physical checks on simulated traffic">
+  <h2 class="st">Event, causal and physical checks on simulated traffic</h2>
+  <div class="sb" style="top:136px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
+      <div>
+        <p class="lead" style="font-size:25px"><b>Does the requested event happen?</b><br>240 requests across 30 locations in Seoul.</p>
+        <table class="llmt fit">
+          <thead><tr><th>Model</th><th>Event</th><th>Causal</th><th>Physical</th></tr></thead>
+          <tbody>
+            <tr><td>CogVideoX1.5</td><td>0.422</td><td>0.389</td><td>0.175</td></tr>
+            <tr><td>LTX-2.5</td><td>0.457</td><td>0.505</td><td>0.293</td></tr>
+            <tr><td>Wan2.2</td><td>0.506</td><td>0.489</td><td>0.352</td></tr>
+            <tr><td>Cosmos3-Nano</td><td>0.529</td><td>0.594</td><td>0.383</td></tr>
+            <tr class="on"><td>Seoul Drive Model</td><td>0.781</td><td>0.762</td><td>0.633</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="f" data-f="1">
+        <p class="lead" style="font-size:25px"><b>Which parts of the simulator matter?</b><br>Rules only, one LLM for every vehicle, or no revision.</p>
+        <table class="llmt fit">
+          <thead><tr><th>Simulator</th><th>Event</th><th>Causal</th><th>Physical</th></tr></thead>
+          <tbody>
+            <tr><td>Rule-based</td><td>0.425</td><td>0.473</td><td>0.305</td></tr>
+            <tr><td>Centralized LLM</td><td>0.656</td><td>0.660</td><td>0.509</td></tr>
+            <tr><td>No self-feedback</td><td>0.647</td><td>0.644</td><td>0.517</td></tr>
+            <tr class="on"><td>Seoul Drive Model</td><td>0.781</td><td>0.762</td><td>0.633</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="lead f" data-f="2" style="font-size:25px;margin-top:30px;border-top:2px solid #E3E3E3;padding-top:18px"><b>Seoul-Request-Bench</b> reports the fraction of yes/no checks a video passes under a vision-language judge. Physical consistency scores 0.633, the lowest of the three.</p>
+  </div>
+  <div class="cite"><a href="https://arxiv.org/abs/2612.11222" target="_blank" rel="noopener">Choi et al., Seoul Drive Model (2026)</a>, Tables 3 and 4. Each score aggregates checks across the benchmark.</div>
+</section>
+
+<!-- /SLIDES -->
+</div>
+<script src="common/chapters.js"></script>
+<script src="common/anim.js"></script>
+<script src="common/charts.js"></script>
+<script src="common/kv_anim.js"></script>
+<script src="common/media.js"></script>
+<script src="common/deck.js"></script>
+</body>
+</html>

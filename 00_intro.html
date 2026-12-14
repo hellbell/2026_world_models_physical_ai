@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Intro | World Models for Trustworthy Physical AI</title>
+<link rel="stylesheet" href="common/deck.css">
+<link rel="stylesheet" href="common/ti.css">
+<link rel="stylesheet" href="common/media.css">
+</head>
+<body>
+<!--
+  Intro
+  Edit the slides between SLIDES and /SLIDES. One <section class="slide"> = one 1440×810 slide.
+-->
+<div id="stage">
+<!-- SLIDES -->
+<section class="slide cover" data-sec="Intro" data-title="World Models for Trustworthy Physical AI">
+  <h1 class="cv-title">World Models for<br>Trustworthy Physical AI</h1>
+  <p class="cv-name"><b>Sangdoo Yun</b> @ NAVER AI Lab</p>
+  <a class="cv-link" href="https://sangdooyun.github.io/" target="_blank" rel="noopener">https://sangdooyun.github.io/</a>
+  <img class="cv-logo" src="img/naver_ai.png" alt="NAVER AI">
+</section>
+
+<section class="slide" data-sec="Intro" data-title="About me">
+  <h2 class="st">About me</h2>
+  <div class="bu">
+    <p style="left:74px;top:158px;font-size:35px;line-height:67px;color:var(--s-gray)">~2010: B.S. @ SNU<br>~2017: Ph.D. @ SNU<br>~2022: Researcher @ NAVER AI Lab</p>
+    <div class="stat" style="left:746px;top:44px"><div class="n">&gt;25k<small>citations</small></div><div class="l">Google Scholar, Dec 2026</div></div>
+    <p class="note" style="left:746px;top:162px;font-size:16px">Citations per year</p>
+    <img src="img/me_scholar.webp" alt="Google Scholar citations per year, 2018–2025" style="left:746px;top:186px;width:342px">
+    <img src="img/me_photo.webp" alt="Sangdoo Yun" style="left:1128px;top:92px;width:282px;height:282px;border-radius:50%">
+    <p style="left:64px;top:412px;font-size:35px;line-height:56px">Now:<br>– <b>Research Director</b> @ NAVER AI Lab<br>– <b>Adjunct Professor</b> @ SNU AI Inst.<br>– <b>Adjunct Professor</b> @ POSTECH GSAI</p>
+    <img src="img/naver_ai.png" alt="NAVER AI" style="left:742px;top:473px;width:240px">
+    <img src="img/snu_logo.webp" alt="Seoul National University" style="left:742px;top:526px;width:50px">
+    <img src="img/postech_logo.png" alt="POSTECH" style="left:742px;top:599px;width:220px">
+    <a href="https://sangdooyun.github.io/" target="_blank" rel="noopener" style="left:64px;top:690px;font-size:30px">https://sangdooyun.github.io/</a>
+  </div>
+</section>
+
+<section class="slide" data-sec="Intro" data-title="NAVER AI: towards advanced and open research">
+  <h2 class="st">NAVER AI – towards advanced and open research</h2>
+  <div class="sb">
+    <ul class="b" style="font-size:30px">
+      <li>Publications @ top AI conferences of NAVER AI
+        <ul style="font-size:28px;gap:6px;margin-top:10px">
+          <li><b>NeurIPS, ICML, ICLR, CVPR, ICCV, ACL, EMNLP, AAAI, …</b></li>
+          <li><b>&gt;130 papers</b> in the past 3 years</li>
+          <li><b>&gt;90 h-index</b>, <b>&gt;60k citations</b> (Google Scholar)</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <div class="bu">
+    <p class="bu-cap" style="left:52px;top:384px;width:290px"><b>Workshop Organization</b><br>ImageNet PPF WS<br>@ <b>NeurIPS 2021</b></p>
+    <img src="img/naver_ws_ppf.webp" alt="ImageNet PPF workshop speakers" style="left:72px;top:484px;width:250px">
+    <p class="bu-cap" style="left:384px;top:384px;width:290px"><b>Workshop Organization</b><br>Video-LM WS<br>@ <b>NeurIPS 2024</b></p>
+    <img src="img/naver_ws_vlm.webp" alt="Workshop on Video-Language Models speakers" style="left:404px;top:484px;width:250px">
+    <p class="bu-cap" style="left:756px;top:410px;width:640px"><b>Global collaborations</b></p>
+    <img src="img/naver_collab.webp" alt="Map of NAVER AI collaborations across Europe, Asia, and America" style="left:756px;top:446px;width:640px">
+  </div>
+</section>
+
+<section class="slide" data-sec="Intro" data-title="NAVER AI: the research engine">
+  <h2 class="st">NAVER AI – The Research Engine</h2>
+  <div class="bu">
+    <p style="left:64px;top:158px;font-size:32px;color:var(--s-gray)">From Research to Innovation</p>
+    <div class="bu-box" style="left:72px;top:256px;width:312px;background:#A4C2F4">Fundamental<br>Research</div>
+    <div class="bu-ar" style="left:385px;top:340px;width:128px"></div>
+    <div class="bu-box" style="left:518px;top:256px;width:348px;background:#B6D7A8">Innovation in<br>NAVER’s products</div>
+    <ul class="b" style="left:72px;top:458px;font-size:26px;gap:2px;color:#000">
+      <li>Backbone research</li><li>Multimodal research</li><li>Vision generation</li><li>HCI research</li><li>Trustworthy AI</li>
+    </ul>
+    <ul class="b" style="left:504px;top:458px;font-size:26px;gap:2px;color:#000">
+      <li>Foundation model</li><li>Service-optimized efficient AI</li><li>Multimodal content generation</li><li>Safe and sustainable AI</li>
+    </ul>
+    <img src="img/naver_face.webp" alt="Face recognition gates" style="left:934px;top:56px;width:272px;height:170px;object-fit:cover">
+    <p class="bu-cap" style="left:934px;top:231px;width:272px">* Face Recognition</p>
+    <img src="img/naver_ocr.webp" alt="A menu board read by visual text understanding" style="left:934px;top:278px;width:272px;height:145px;object-fit:cover">
+    <p class="bu-cap" style="left:910px;top:428px;width:320px">* Visual Text Understanding</p>
+    <img src="img/naver_hcx.webp" alt="HyperCLOVA X" style="left:934px;top:475px;width:272px;height:155px;object-fit:cover">
+    <p class="bu-cap" style="left:934px;top:635px;width:272px">* Large Language Model</p>
+    <img src="img/naver_agent.webp" alt="NAVER app with an AI agent button" style="left:1226px;top:150px;width:186px;box-shadow:0 0 0 1px #DDD">
+    <p class="bu-cap" style="left:1194px;top:536px;width:250px">* AI-native agent</p>
+  </div>
+</section>
+
+<section class="slide" data-sec="Intro" data-title="Data and compute scaling (2010s)">
+  <h2 class="st">Data and compute scaling (2010’s)</h2>
+  <div class="bu">
+    <p style="left:64px;top:164px;font-size:31px;color:var(--s-gray)">Scale is All You Need?</p>
+    <ul class="b" style="left:64px;top:232px;font-size:31px;gap:22px">
+      <li>More parameters: AlexNet, ResNet, …</li>
+      <li>More data: ImageNet, LAION, …</li>
+    </ul>
+    <img src="img/bu_alexnet.webp" alt="AlexNet architecture" style="left:84px;top:392px;width:638px">
+    <img src="img/bu_resnet.webp" alt="VGG-19, 34-layer plain and 34-layer residual networks" style="left:770px;top:180px;width:232px">
+    <img src="img/bu_imagenet.webp" alt="ImageNet" style="left:1041px;top:214px;width:350px">
+    <img src="img/bu_laion.webp" alt="LAION" style="left:1042px;top:446px;width:349px">
+  </div>
+</section>
+
+<section class="slide" data-sec="Intro" data-title="Transformers era (2017~)">
+  <h2 class="st">Transformers era (2017~)</h2>
+  <div class="bu">
+    <ul class="b" style="left:64px;top:166px;font-size:32px;gap:16px">
+      <li>Accelerating the speed of scaling</li>
+      <li>BERT, GPT, Llama, …</li>
+    </ul>
+    <p style="left:452px;top:262px;width:430px;text-align:right;font-size:26px">Scaling-up model more and more</p>
+    <img src="img/llm_scaling.webp" alt="LLM releases vs. MMLU score: models keep growing from GPT-3 to GPT-4, Claude 3, Llama 3 and o1" style="left:52px;top:300px;width:830px">
+    <p style="left:52px;top:729px;width:830px;text-align:center;font-size:14px;color:#555">https://labelyourdata.com/articles/llm-fine-tuning/llm-model-size</p>
+    <img src="img/vit.webp" alt="Vision Transformer (ViT)" style="left:1008px;top:30px;width:352px">
+    <img src="img/transformer.webp" alt="Transformer architecture" style="left:1014px;top:312px;width:320px">
+  </div>
+  <div class="cite">Attention Is All You Need, 2017<br>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale, 2020</div>
+</section>
+
+<section class="slide" data-sec="Intro" data-title="Test-time scaling">
+  <h2 class="st">Test-time scaling</h2>
+  <div class="sb"><ul class="b"><li>Reasoning models: clear trend with increased test-time computation</li></ul></div>
+  <div class="bu">
+    <img src="img/o1_ttc.webp" alt="o1 AIME accuracy rises with log-scale test-time compute" style="left:172px;top:262px;width:356px">
+    <p class="bu-cap" style="left:150px;top:656px;width:400px;font-size:18px">OpenAI o1 blog</p>
+    <img src="img/r1_length.webp" alt="DeepSeek-R1-Zero average response length grows during RL training" style="left:610px;top:229px;width:660px">
+    <p class="bu-cap" style="left:590px;top:656px;width:700px;font-size:18px">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</p>
+  </div>
+</section>
+
+<section class="slide" data-sec="Intro" data-title="We are in the agentic AI era">
+  <h2 class="st">We are in the agentic AI era</h2>
+  <div class="bu">
+    <p class="bu-cap" style="left:30px;top:204px;width:700px;font-size:26px;color:var(--s-gray)">Coding agents (Cursor, Claude Code, …)</p>
+    <img src="img/agent_tweets.webp" alt="Posts by Andrej Karpathy on vibe coding and by Boris Cherny: “It was pretty much all Claude Code”" style="left:18px;top:252px;width:768px">
+    <p class="bu-cap" style="left:806px;top:16px;width:630px;font-size:26px;color:var(--s-gray)">AI Co-scientist</p>
+    <img src="img/ai_coscientist.webp" alt="The AI co-scientist multi-agent system design" style="left:806px;top:58px;width:630px">
+    <p class="bu-cap" style="left:998px;top:410px;width:300px;font-size:26px;color:var(--s-gray)">Robot agents</p>
+    <img src="img/robot_agents.webp" alt="Humanoid robots doing household and assembly tasks" style="left:998px;top:450px;width:300px">
+  </div>
+</section>
+
+<section class="slide" data-sec="Intro" data-title="So, are we done with scaling AI?">
+  <h2 class="st">So, are we done with scaling AI?</h2>
+  <div class="sb" style="display:grid;grid-template-columns:600px 1fr;gap:56px;align-items:start">
+    <figure style="margin:0">
+      <img class="fig" src="img/ilya_neurips24.webp" alt="Ilya Sutskever on stage at NeurIPS 2024 with his slide “Pre-training as we know it will end”: compute is growing, data is not growing, we have but one internet, the fossil fuel of AI" style="width:600px;border-radius:6px">
+      <figcaption class="cap">Ilya Sutskever, NeurIPS 2024 Test-of-Time award talk</figcaption>
+    </figure>
+    <ul class="b">
+      <li>The end of the brute-scaling era</li>
+      <li>Beyond internet text, agents need
+        <ul>
+          <li><b>Multi-modality</b> to perceive the physical world</li>
+          <li><b>Real-world observations</b> and simulation</li>
+          <li><b>Safety, reliability, and fast inference</b></li>
+        </ul>
+      </li>
+      <li>Agents acting in the world need to predict <b>how actions change it</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-sec="Intro" data-title="From digital agents to physical AI">
+  <h2 class="st">From digital agents to physical AI</h2>
+  <div class="sb" style="top:134px">
+    <p class="lead" style="font-size:27px">Digital agents work in software, where mistakes are cheap to undo. Physical agents act in the real world.</p>
+    <div class="pai-vs">
+      <div class="pai-box dig">
+        <span class="k">Digital agents</span>
+        <h3>Code, search, and web</h3>
+        <ul class="b">
+          <li><b>Reversible</b> (retry, roll back, run tests)</li>
+          <li><b>Discrete state</b> (text, code, and APIs)</li>
+          <li>Most domain knowledge already exists as text</li>
+        </ul>
+      </div>
+      <div class="pai-box phy f" data-f="1">
+        <span class="k">Physical AI</span>
+        <h3>Driving, robots, and smart glasses</h3>
+        <ul class="b">
+          <li><b>Irreversible</b> (mistakes cause real damage)</li>
+          <li><b>Continuous</b> (geometry, contact, and traffic)</li>
+          <li>Need to <b>foresee outcomes</b> before acting</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pai-pillars f" data-f="2">
+      <div class="p1"><b>Grounded</b><span>tied to real places and sensors</span></div>
+      <div class="p2"><b>Causal</b><span>reflects physics and other agents</span></div>
+      <div class="p3"><b>Fast</b><span>runs at interactive or control rates</span></div>
+      <div class="p4"><b>Transferable</b><span>works on new scenes and robots</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide as" data-sec="Intro" data-title="What happens when the agent picks up a brush?">
+  <h2 class="st">What happens when the agent picks up a brush?</h2>
+  <div class="sb">
+  <div class="split" style="grid-template-columns:855px 1fr">
+   <figure><video class="deck-video" id="astra-attempts" controls playsinline muted loop data-slide-autoplay preload="metadata" poster="img/astra-attempts.jpg" src="media/astra-attempts.mp4" aria-label="Astra uses an SO-101 arm to paint the Golden Gate Bridge over four attempts."></video><figcaption>GPT-6 Astra and an SO-101 robot arm. Excerpts from four attempts.</figcaption></figure>
+   <div class="copy"><p class="big">GPT-6 Astra paints the Golden Gate Bridge from a photo.</p>
+    <p>It works the way a coding agent does: act, look through the camera, take feedback, try again.</p>
+    <p class="f" data-f="1"><b>Four attempts took four sheets of paper.</b></p></div>
+  </div></div>
+  <div class="cite"><a href="https://thijs.net/projects/robot-painter" target="_blank" rel="noopener">Thijs Simonian, Bot Ross (2026)</a></div>
+</section>
+
+<section class="slide as" data-sec="Intro" data-title="Why world models?">
+  <h2 class="st">Why world models?</h2>
+  <div class="sb">
+  <div class="split" style="grid-template-columns:690px 1fr;gap:64px">
+  <figure><img src="img/painting-wet.jpg" alt="A brush leaves a red mark on wet paper"><figcaption>The robot sees where a stroke lands only after the paint is on the paper.</figcaption></figure>
+  <div class="copy" style="gap:38px">
+   <div class="f" data-f="1"><span class="topic">On paper</span>
+    <p class="loop"><i>Act</i><i>Look</i><i>Repaint</i></p>
+    <p>One sheet per try. No undo.</p></div>
+   <div class="f wm" data-f="2"><span class="topic">In a world model</span>
+    <p class="loop"><i>Imagine</i><i>Compare</i><i>Act</i></p>
+    <p>Try many times. Paint once.</p></div>
+   <p class="f" data-f="3"><b>Predict where the stroke will land before the brush touches the paper.</b></p>
+  </div>
+ </div>
+  </div>
+  <div class="cite"><a href="https://thijs.net/projects/robot-painter" target="_blank" rel="noopener">Thijs Simonian, Bot Ross (2026)</a></div>
+</section>
+
+<section class="slide as" data-sec="Intro" data-title="Imagining the move before making it">
+  <h2 class="st">Imagining the move before making it</h2>
+  <div class="sb">
+  <p class="lead" style="font-size:29px">Gemini 4 Argon writes the next checkers move. <b>Genie 4</b> imagines what the robot would see.</p>
+  <div style="margin-top:24px"><video class="deck-video" id="genie4-checkers" controls playsinline muted loop data-slide-autoplay preload="metadata" poster="img/genie4-checkers.jpg" src="media/genie4-checkers.mp4" aria-label="Gemini 4 Argon captions alongside a Genie 4 simulation of Apollo playing checkers."></video></div>
+  <p class="line f" data-f="1" style="margin-top:20px">The action arrives as text. <b>The outcome comes back as video.</b></p></div>
+  <div class="cite"><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" target="_blank" rel="noopener">Google DeepMind, Genie 4 (2026)</a> · Gemini Robotics demonstration with Apptronik Apollo (simulation)</div>
+</section>
+
+<section class="slide" data-sec="Intro" data-title="What is a world model?">
+  <h2 class="st">What is a world model?</h2>
+  <div class="sb" style="top:136px">
+    <p class="lead" style="font-size:27px">A world model predicts how the world changes when an agent acts.</p>
+    <svg class="chart" viewBox="0 0 1312 310" style="margin-top:16px;width:100%" role="img" aria-label="A cup on a table and the action push the cup right go into a world model, which predicts the cup near the table edge. Applying the model again with keep pushing predicts the cup falling off the edge.">
+      <defs>
+        <marker id="wm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#888"/></marker>
+        <g id="wm-table"><rect x="12" y="118" width="148" height="8" rx="2" fill="#A7B0BA"/><rect x="22" y="126" width="7" height="36" fill="#C3CAD2"/><rect x="143" y="126" width="7" height="36" fill="#C3CAD2"/></g>
+        <g id="wm-cup"><path d="M-16 -22 H16 L12 22 H-12Z" fill="#7394C0"/><path d="M16 -13 C31 -13 31 10 13 10" fill="none" stroke="#7394C0" stroke-width="5"/></g>
+      </defs>
+      <g fill="#666" font-size="23" text-anchor="middle"><text x="100" y="30">Now</text><text x="826" y="30">Imagined, 1 step</text></g>
+      <rect x="0" y="48" width="200" height="172" rx="14" fill="#F4F5F6" stroke="#D2D7DD" stroke-width="1.5"/>
+      <use href="#wm-table" x="0" y="50"/>
+      <use href="#wm-cup" x="72" y="146"/>
+      <path d="M212 135 H434" fill="none" stroke="#888" stroke-width="2.5" marker-end="url(#wm-arrow)"/>
+      <rect x="206" y="86" width="236" height="40" rx="20" fill="#fff" stroke="#CFD5DD" stroke-width="1.5"/>
+      <text x="324" y="114" font-size="23" text-anchor="middle" fill="#333">“push the cup right”</text>
+      <text x="324" y="180" font-size="27" font-style="italic" text-anchor="middle" fill="#444" font-family="'STIX Two Text',serif">a<tspan font-size="18" baseline-shift="sub">t</tspan></text>
+      <rect x="450" y="70" width="220" height="130" rx="16" fill="#F9EEF3" stroke="#D6A6BD" stroke-width="1.5"/>
+      <text x="560" y="124" font-size="28" font-weight="700" text-anchor="middle" fill="#9F476F">World model</text>
+      <text x="560" y="168" font-size="26" text-anchor="middle" fill="#333" font-family="'STIX Two Text',serif"><tspan font-style="italic">x̂</tspan><tspan font-size="18" baseline-shift="sub">t+1</tspan> = <tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan><tspan font-size="18" baseline-shift="sub">t</tspan>, <tspan font-style="italic">a</tspan><tspan font-size="18" baseline-shift="sub">t</tspan>)</text>
+      <path d="M678 135 H716" fill="none" stroke="#888" stroke-width="2.5" marker-end="url(#wm-arrow)"/>
+      <rect x="726" y="48" width="200" height="172" rx="14" fill="#fff" stroke="#B4517F" stroke-width="2" stroke-dasharray="8 6"/>
+      <use href="#wm-table" x="726" y="50"/>
+      <use href="#wm-cup" x="798" y="146" opacity=".22"/>
+      <path d="M806 110 H846" fill="none" stroke="#B4517F" stroke-width="2.5" marker-end="url(#wm-arrow)"/>
+      <use href="#wm-cup" x="862" y="146"/>
+      <g font-size="27" font-style="italic" text-anchor="middle" fill="#444" font-family="'STIX Two Text',serif">
+        <text x="100" y="260">x<tspan font-size="18" baseline-shift="sub">t</tspan></text>
+        <text x="826" y="260">x̂<tspan font-size="18" baseline-shift="sub">t+1</tspan></text>
+      </g>
+      <g class="f" data-f="1">
+        <text x="1212" y="30" font-size="23" fill="#666" text-anchor="middle">Imagined, 2 steps</text>
+        <path d="M936 135 H1100" fill="none" stroke="#888" stroke-width="2.5" marker-end="url(#wm-arrow)"/>
+        <rect x="940" y="86" width="158" height="40" rx="20" fill="#fff" stroke="#CFD5DD" stroke-width="1.5"/>
+        <text x="1019" y="114" font-size="23" text-anchor="middle" fill="#333">“keep pushing”</text>
+        <text x="1019" y="180" font-size="27" font-style="italic" text-anchor="middle" fill="#444" font-family="'STIX Two Text',serif">a<tspan font-size="18" baseline-shift="sub">t+1</tspan></text>
+        <rect x="1112" y="48" width="200" height="172" rx="14" fill="#fff" stroke="#B4517F" stroke-width="2" stroke-dasharray="8 6"/>
+        <use href="#wm-table" x="1112" y="50"/>
+        <g transform="translate(1278 178)"><g transform="rotate(35)"><use href="#wm-cup"/></g></g>
+        <path d="M1230 128 q10 -10 22 -4 M1238 112 q10 -10 22 -4" fill="none" stroke="#B4517F" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="1134" y="98" font-size="24" font-weight="700" fill="#E03E2D">falls!</text>
+        <text x="1212" y="260" font-size="27" font-style="italic" text-anchor="middle" fill="#444" font-family="'STIX Two Text',serif">x̂<tspan font-size="18" baseline-shift="sub">t+2</tspan></text>
+        <text x="656" y="302" font-size="24" text-anchor="middle" fill="#555">Apply the same model again to foresee the fall, before touching the cup.</text>
+      </g>
+    </svg>
+    <div class="f" data-f="2" style="margin-top:22px">
+      <p class="wm-k">Three uses in this talk</p>
+      <div class="wm-uses why">
+        <div><b>Simulate</b><span>Render what a camera would see,</span><em>to rehearse rare or risky situations before they happen for real</em></div>
+        <div><b>Plan</b><span>Compare imagined futures before acting,</span><em>to find a good action without paying for the wrong ones</em></div>
+        <div><b>Act</b><span>Predict the action together with its future,</span><em>so the policy learns what its actions do to the scene</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="cite">World models (Ha &amp; Schmidhuber, 2018; LeCun, 2022); LaLa-World (Song et al., 2026)</div>
+</section>
+<!-- /SLIDES -->
+</div>
+<script src="common/chapters.js"></script>
+<script src="common/anim.js"></script>
+<script src="common/charts.js"></script>
+<script src="common/kv_anim.js"></script>
+<script src="common/media.js"></script>
+<script src="common/deck.js"></script>
+</body>
+</html>
